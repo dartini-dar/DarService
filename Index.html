@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dar Service</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Unbounded:wght@600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Manrope',sans-serif}
+body{background:#F2F7FF;color:#0A2540}
+h1,h2,h3{font-family:'Unbounded',sans-serif}
+.header{background:#fff;display:flex;justify-content:space-between;align-items:center;padding:8px 16px;box-shadow:0 4px 20px rgba(11,94,215,.1);position:sticky;top:0;z-index:10}
+.logo-img{height:40px;width:auto;border-radius:8px}
+.logo-fallback{font-family:'Unbounded',sans-serif;font-weight:700;color:#0B5ED7;font-size:14px;letter-spacing:.5px}
+.btn{background:#0B5ED7;color:#fff;border:none;padding:10px 16px;border-radius:10px;font-weight:800;cursor:pointer;box-shadow:0 4px 12px rgba(11,94,215,.22);font-size:14px}
+.btn-outline{background:#fff;color:#0B5ED7;border:2px solid #0B5ED7}
+.btn-small{padding:8px 12px;font-size:13px}
+.container{max-width:1280px;margin:0 auto;padding:12px 16px}
+.card{background:#fff;border-radius:14px;padding:16px;box-shadow:0 4px 16px rgba(11,94,215,.07);margin-bottom:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:700px){.grid-2{grid-template-columns:1fr}.orders-grid{grid-template-columns:1fr !important}}
+.orders-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start}
+.orders-grid .card{margin-bottom:0}
+.badge{font-size:11px;padding:4px 9px;border-radius:20px;font-weight:700}
+.badge-new{background:#EAF2FF;color:#0B5ED7}.badge-ok{background:#E6F7EE;color:#0A7A42}
+input,select,textarea{width:100%;padding:10px 12px;border:1.5px solid #D6E4FF;border-radius:10px;margin-top:6px;outline:none;font-size:14px}
+.hidden{display:none}
+.flex{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+label{font-size:13px;font-weight:700;margin-top:10px;display:block}
+.hero{position:relative;border-radius:18px;overflow:hidden;padding:32px 24px;color:#fff;background:#0B5ED7;min-height:240px;display:flex;align-items:center}
+.hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.35}
+.hero-overlay{position:absolute;inset:0;background:linear-gradient(90deg, rgba(11,94,215,.95) 0%, rgba(11,94,215,.75) 45%, rgba(11,94,215,.25) 100%)}
+.hero-content{position:relative;z-index:2;max-width:680px}
+.hero-content h1{font-size:24px;line-height:1.3;text-shadow:0 4px 18px rgba(0,0,0,.25)}
+.hero-content p{margin:10px 0 18px;font-size:14px;opacity:.92}
+.hero-badge{display:inline-block;background:rgba(255,255,255,.18);padding:6px 10px;border-radius:20px;font-size:12px;font-weight:700;margin-bottom:12px}
+.hero-btns{display:flex;gap:10px;justify-content:flex-start;flex-wrap:wrap}
+.hero-btns .btn{height:44px;display:inline-flex;align-items:center;justify-content:center;padding:0 20px;font-size:14px;min-width:160px}
+.tab{padding:8px 14px;border-radius:20px;border:2px solid #D6E4FF;background:#fff;cursor:pointer;font-weight:700;color:#0B5ED7;font-size:13px}
+.tab.active{background:#0B5ED7;color:#fff}
+.messenger-row{display:flex;align-items:center;gap:8px;margin-top:6px}
+.messenger-row span{font-size:20px;width:28px;text-align:center;flex-shrink:0}
+.messenger-row input{margin-top:0}
+.file-box{border:2px dashed #B9D2FF;border-radius:10px;padding:12px;text-align:center;margin-top:6px;background:#F8FAFF;cursor:pointer;font-size:13px}
+.file-box input{display:none}
+.file-preview img,.file-preview video{max-width:100%;border-radius:10px;margin-top:8px;max-height:180px}
+.order-media img,.order-media video{width:100%;border-radius:10px;margin-top:8px;max-height:180px;object-fit:cover}
+.contact-line{display:flex;gap:8px;align-items:center;margin:3px 0;font-size:13px}
+.contact-line a{color:#0B5ED7;font-weight:700;text-decoration:none}
+.code-box{background:#FFF3CD;border:1px solid #FFD966;padding:10px;border-radius:10px;margin-top:10px;font-size:13px}
+.opt{color:#888;font-weight:400}
+.req{color:#DC3545}
+.voice-box{display:flex;gap:8px;align-items:center;margin-top:6px;flex-wrap:wrap}
+.voice-box audio{flex:1;min-width:160px;height:36px}
+.voice-rec{color:#DC3545;font-weight:800;font-size:13px}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div style="display:flex;align-items:center;gap:8px">
+    <img class="logo-img" src="logo.jpg" onerror="this.style.display='none';document.getElementById('logoText').style.display='block'">
+    <span id="logoText" class="logo-fallback" style="display:none">DAR SERVICE</span>
+  </div>
+  <div id="headerBtns" style="display:flex;gap:8px">
+    <button class="btn btn-outline btn-small" onclick="showLogin()">Кабинет Сотрудника</button>
+    <button class="btn btn-small" onclick="showClient()">Заявка Клиента</button>
+  </div>
+</div>
+
+<div id="view-client" class="container">
+  <div class="hero">
+    <img class="hero-bg" src="https://images.unsplash.com/photo-1530124566582-a618bc2615dc?w=1200&q=80">
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <span class="hero-badge">Dar Service • Тбилиси</span>
+      <h1>Обслуживание и ремонт Газовых котлов а также ремонт плат от бытовой техники</h1>
+      <p>Диагностика, ремонт и обслуживание — с гарантией.</p>
+      <div class="hero-btns">
+        <button class="btn" style="background:#fff;color:#0B5ED7" onclick="document.getElementById('orderForm').scrollIntoView({behavior:'smooth'})">Записаться</button>
+        <button class="btn" style="background:transparent;color:#fff;border:2px solid rgba(255,255,255,.7)" onclick="alert('Звонок менеджеру')">📞 Позвонить Менеджеру</button>
+      </div>
+    </div>
+  </div>
+  <h2 style="margin:18px 0 10px;font-size:19px">Наши услуги</h2>
+  <div id="services" class="grid"></div>
+  <div id="emptyServices" class="card" style="text-align:center;color:#888">Пока нет добавленных услуг.</div>
+  <div class="card" id="orderForm" style="margin-top:12px">
+    <h3 style="font-size:17px">Записаться на ремонт</h3>
+    <p style="color:#666;font-size:13px;margin-top:4px">Обязательно только: <b>номер</b> и <b>локация</b>. Остальное — по желанию.</p>
+    <div class="grid-2">
+      <div>
+        <label>Ваше имя <span class="opt">(по желанию)</span></label><input id="cName" placeholder="Как к вам обращаться?">
+        <label>Ваш номер <span class="req">*</span></label><input id="cPhone" placeholder="+995 555 00 00 00" type="tel">
+      </div>
+      <div>
+        <label>Адрес <span class="opt">(по желанию)</span></label><input id="cAddress" placeholder="Тбилиси, ул. Руставели 12">
+        <label>Локация <span class="req">*</span></label><input id="cLocation" placeholder="Ссылка на Google Maps / 2GIS">
+      </div>
+    </div>
+    <label>Описание проблемы <span class="opt">(по желанию) — напишите или запишите голосом</span></label>
+    <textarea id="cDesc" placeholder="Что случилось с котлом?" rows="3"></textarea>
+    <div class="voice-box">
+      <button class="btn btn-outline btn-small" id="voiceBtn" type="button" onclick="toggleVoice()">🎤 Записать голосовое</button>
+      <span id="voiceStatus" class="voice-rec"></span>
+      <audio id="voicePreview" controls class="hidden"></audio>
+      <button class="btn btn-outline btn-small hidden" id="voiceDelete" type="button" onclick="deleteVoice()">🗑 Удалить голосовое</button>
+    </div>
+    <label>Фото / видео вашего котла <span class="opt">(по желанию)</span></label>
+    <label class="file-box" for="cMedia">📷 Нажмите, чтобы выбрать фото или видео котла
+      <input id="cMedia" type="file" accept="image/*,video/*" onchange="previewMedia(this)">
+      <div class="file-preview" id="mediaPreview"></div>
+    </label>
+    <h3 style="margin-top:16px;font-size:15px">Как с вами связаться? <span class="opt">(по желанию)</span></h3>
+    <div class="grid-2">
+      <div>
+        <div class="messenger-row"><span>💬</span><input id="cWhatsapp" placeholder="Ваш WhatsApp"></div>
+        <div class="messenger-row"><span>📞</span><input id="cViber" placeholder="Ваш Viber"></div>
+        <div class="messenger-row"><span>✈️</span><input id="cTelegram" placeholder="Ваш Telegram — @username"></div>
+      </div>
+      <div>
+        <div class="messenger-row"><span>📸</span><input id="cInstagram" placeholder="Ваш Instagram — @username"></div>
+        <div class="messenger-row"><span>📘</span><input id="cFacebook" placeholder="Ваш Facebook"></div>
+      </div>
+    </div>
+    <button class="btn" style="margin-top:16px;width:100%;height:48px" onclick="sendOrder()">Записаться</button>
+    <p id="orderOk" style="color:green;margin-top:8px;font-size:14px"></p>
+  </div>
+</div>
+
+<div id="view-login" class="container hidden">
+  <div class="card" style="max-width:480px;margin:30px auto;text-align:center">
+    <div style="font-size:26px;font-weight:800"><span style="color:#4285F4">G</span><span style="color:#EA4335">o</span><span style="color:#FBBC05">o</span><span style="color:#4285F4">g</span><span style="color:#34A853">l</span><span style="color:#EA4335">e</span></div>
+    <h2 style="font-size:19px">Вход</h2>
+    <p style="font-size:13px;color:#555;margin:8px 0">Шаг 1 из 2 — Email и пароль Dar Service</p>
+    <div style="text-align:left">
+      <label>Адрес электронной почты</label><input id="loginEmail" type="email" placeholder="example@gmail.com">
+      <label>Пароль Dar Service (не от Gmail)</label><input id="loginPass" type="password" placeholder="Пароль для сайта">
+    </div>
+    <button class="btn" style="width:100%;margin-top:14px;height:48px" onclick="loginStep1()">Далее → Отправить код</button>
+    <p id="loginError" style="color:#DC3545;font-size:13px;margin-top:10px;min-height:18px"></p>
+    <button class="btn btn-outline" style="width:100%;margin-top:10px" onclick="showClient()">← Вернуться к заявке клиента</button>
+  </div>
+</div>
+
+<div id="view-code" class="container hidden">
+  <div class="card" style="max-width:480px;margin:30px auto;text-align:center">
+    <h2 style="font-size:19px">Проверьте почту</h2>
+    <p style="font-size:13px;color:#555;margin:8px 0">Мы отправили 6-значный код на<br><b id="codeEmailText"></b><br>Введите его ниже</p>
+    <input id="codeInput" placeholder="• • • • • •" maxlength="6" style="text-align:center;font-size:20px;letter-spacing:8px;font-weight:800">
+    <button class="btn" style="width:100%;margin-top:14px;height:48px" onclick="loginStep2()">Подтвердить код</button>
+    <button class="btn btn-outline" style="width:100%;margin-top:8px" onclick="resendCode()">Отправить код ещё раз</button>
+    <p id="codeError" style="color:#DC3545;font-size:13px;margin-top:10px;min-height:18px"></p>
+    <div class="code-box">⚠️ ТЕСТОВЫЙ РЕЖИМ:<br>Код: <b id="testCodeText" style="font-size:17px"></b><br>На GitHub этот блок уберём.</div>
+    <button class="btn btn-outline" style="width:100%;margin-top:10px" onclick="showLogin()">← Назад</button>
+  </div>
+</div>
+
+<div id="view-master" class="container hidden">
+  <div class="flex"><h2 style="font-size:19px" id="masterTitle">Мои заказы — Мастер</h2><button class="btn btn-outline btn-small" onclick="logout()">Выйти</button></div>
+  <div id="masterOrders" class="orders-grid" style="margin-top:12px"></div>
+</div>
+
+<div id="view-manager" class="container hidden">
+  <div class="flex"><h2 style="font-size:19px" id="managerTitle">Кабинет менеджера</h2><button class="btn btn-outline btn-small" onclick="logout()">Выйти</button></div>
+  <div id="managerOrders" class="orders-grid" style="margin-top:12px"></div>
+</div>
+
+<div id="view-admin" class="container hidden">
+  <div class="flex"><h2 style="font-size:19px">Панель — Даниель (Админ + Мастер)</h2><button class="btn btn-outline btn-small" onclick="logout()">Выйти</button></div>
+  <div style="display:flex;gap:8px;margin:12px 0;flex-wrap:wrap">
+    <button class="tab active" id="tab-admin" onclick="showAdminTab('admin')">👑 Админ-панель</button>
+    <button class="tab" id="tab-master" onclick="showAdminTab('master')">Мои заказы как мастера</button>
+  </div>
+  <div id="admin-tab-admin">
+    <div class="grid-2">
+      <div class="card"><h3 style="font-size:15px">➕ Добавить услугу</h3><input id="newServiceTitle" placeholder="Название услуги"><input id="newServiceDesc" placeholder="Описание"><button class="btn" style="margin-top:10px" onclick="addService()">Добавить услугу</button></div>
+      <div class="card"><h3 style="font-size:15px">👥 Сотрудники</h3><div id="usersList"></div><h4 style="margin-top:12px;font-size:14px">Добавить сотрудника</h4><input id="newUserEmail" placeholder="Email"><input id="newUserName" placeholder="Имя"><input id="newUserPass" placeholder="Пароль для Dar Service"><select id="newUserRole"><option value="master">Мастер</option><option value="manager">Менеджер</option></select><button class="btn" style="margin-top:10px" onclick="addUser()">Добавить</button></div>
+    </div>
+    <div id="adminOrders"></div>
+  </div>
+  <div id="admin-tab-master" class="hidden"><div id="adminMasterOrders" class="orders-grid"></div></div>
+</div>
+
+<script>
+var services = [];
+var orders = [
+  {id:1,name:"Нино",phone:"+995 555 11 22 33",address:"Тбилиси, ул. Руставели 12",location:"https://maps.app.goo.gl/example1",desc:"Капает снизу",date:"Сегодня",time:"16:00",master:"Даниель",status:"Назначен",whatsapp:"",viber:"",instagram:"@nino",facebook:"",telegram:"@nino",media:"",mediaType:"",voice:""},
+  {id:2,name:"Георгий",phone:"+995 555 44 55 66",address:"Тбилиси, Сабуртало, Пекина 8",location:"https://maps.app.goo.gl/example2",desc:"Ошибка E01",date:"Завтра",time:"11:00",master:"Арман",status:"Назначен",whatsapp:"+995 555 44 55 66",viber:"",instagram:"",facebook:"",telegram:"",media:"",mediaType:"",voice:""}
+];
+var users = [
+  {email:"dartini.m.sounds@gmail.com", pass:"DarDaniel777", role:"admin", display:"Даниель"},
+  {email:"cbhgc65@gmail.com", pass:"Arman777", role:"master", display:"Арман"},
+  {email:"ninoshamo83@gmail.com", pass:"Nina777", role:"manager", display:"Нина"},
+  {email:"tinaham74@gmail.com", pass:"Tina777", role:"manager", display:"Тина"}
+];
+var pendingUser = null;
+var currentCode = "";
+var tempMedia = "";
+var tempMediaType = "";
+var tempVoice = "";
+var mediaRecorder = null;
+var voiceChunks = [];
+var isRecording = false;
+function generateCode(){ currentCode = String(Math.floor(100000 + Math.random()*900000)); document.getElementById('testCodeText').innerText = currentCode; }
+function toggleVoice(){
+  if(isRecording){ stopVoice(); return; }
+  if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){ alert('Ваш браузер не поддерживает запись голоса.'); return; }
+  navigator.mediaDevices.getUserMedia({audio:true}).then(function(stream){
+    mediaRecorder = new MediaRecorder(stream); voiceChunks = [];
+    mediaRecorder.ondataavailable = function(e){ if(e.data.size>0) voiceChunks.push(e.data); };
+    mediaRecorder.onstop = function(){
+      var blob = new Blob(voiceChunks, {type:'audio/webm'});
+      var reader = new FileReader();
+      reader.onload = function(ev){ tempVoice = ev.target.result; var audio = document.getElementById('voicePreview'); audio.src = tempVoice; audio.classList.remove('hidden'); document.getElementById('voiceDelete').classList.remove('hidden'); document.getElementById('voiceStatus').innerText = '✅ Голосовое записано'; document.getElementById('voiceBtn').innerText = '🎤 Записать заново'; };
+      reader.readAsDataURL(blob); stream.getTracks().forEach(function(t){t.stop()});
+    };
+    mediaRecorder.start(); isRecording = true;
+    document.getElementById('voiceBtn').innerText = '⏹ Остановить запись';
+    document.getElementById('voiceStatus').innerText = '● Идёт запись... говорите';
+  }).catch(function(){ alert('Разрешите доступ к микрофону.'); });
+}
+function stopVoice(){ if(mediaRecorder && isRecording){ mediaRecorder.stop(); isRecording=false; document.getElementById('voiceStatus').innerText='Обработка...'; } }
+function deleteVoice(){ tempVoice=""; document.getElementById('voicePreview').classList.add('hidden'); document.getElementById('voicePreview').src=''; document.getElementById('voiceDelete').classList.add('hidden'); document.getElementById('voiceStatus').innerText=''; document.getElementById('voiceBtn').innerText='🎤 Записать голосовое'; }
+function previewMedia(input){ var file = input.files[0]; if(!file) return; var reader = new FileReader(); reader.onload = function(e){ tempMedia = e.target.result; tempMediaType = file.type.indexOf('video')===0 ? 'video' : 'image'; var prev = document.getElementById('mediaPreview'); if(tempMediaType==='video'){ prev.innerHTML='<video controls src="'+tempMedia+'"></video>'; } else { prev.innerHTML='<img src="'+tempMedia+'">'; } }; reader.readAsDataURL(file); }
+function renderServices(){ document.getElementById('emptyServices').style.display = services.length===0 ? 'block':'none'; document.getElementById('services').innerHTML = services.map(function(s){ return '<div class="card"><h3 style="font-size:15px">'+s.t+'</h3><p style="font-size:13px;color:#666">'+s.d+'</p></div>' }).join(''); }
+renderServices();
+function clearOrderForm(){ ['cName','cPhone','cAddress','cLocation','cDesc','cWhatsapp','cViber','cInstagram','cFacebook','cTelegram'].forEach(function(id){document.getElementById(id).value=''}); document.getElementById('cMedia').value=''; document.getElementById('mediaPreview').innerHTML=''; tempMedia=""; tempMediaType=""; deleteVoice(); }
+function sendOrder(){
+  var name=document.getElementById('cName').value.trim(); var phone=document.getElementById('cPhone').value.trim(); var address=document.getElementById('cAddress').value.trim(); var loc=document.getElementById('cLocation').value.trim(); var desc=document.getElementById('cDesc').value.trim(); var whatsapp=document.getElementById('cWhatsapp').value.trim(); var viber=document.getElementById('cViber').value.trim(); var instagram=document.getElementById('cInstagram').value.trim(); var facebook=document.getElementById('cFacebook').value.trim(); var telegram=document.getElementById('cTelegram').value.trim();
+  if(!phone){alert('Введите номер телефона — это обязательно');document.getElementById('cPhone').focus();return}
+  if(!loc){alert('Вставьте локацию — это обязательно');document.getElementById('cLocation').focus();return}
+  if(!desc && !tempVoice){ if(!confirm('Вы не написали и не записали, что случилось. Отправить так?')) return; }
+  orders.unshift({id:Date.now(),name:name||'Без имени',phone:phone,address:address||'Адрес не указан',location:loc,desc:desc||'Без описания',date:"-",time:"-",master:"-",status:"Новая",whatsapp:whatsapp,viber:viber,instagram:instagram,facebook:facebook,telegram:telegram,media:tempMedia,mediaType:tempMediaType,voice:tempVoice});
+  document.getElementById('orderOk').innerText="✅ Спасибо! Заявка отправлена."; clearOrderForm();
+}
+function showClient(){hideAll();document.getElementById('view-client').classList.remove('hidden')}
+function showLogin(){hideAll();document.getElementById('view-login').classList.remove('hidden')}
+function hideAll(){['view-client','view-login','view-code','view-master','view-manager','view-admin'].forEach(function(id){document.getElementById(id).classList.add('hidden')})}
+function logout(){pendingUser=null;currentCode="";hideAll();document.getElementById('view-client').classList.remove('hidden');document.getElementById('headerBtns').innerHTML='<button class="btn btn-outline btn-small" onclick="showLogin()">Кабинет Сотрудника</button><button class="btn btn-small" onclick="showClient()">Заявка Клиента</button>'}
+function loginStep1(){
+  var err=document.getElementById('loginError'); err.innerText='Проверяю...';
+  var email=document.getElementById('loginEmail').value.trim().toLowerCase(); var pass=document.getElementById('loginPass').value.trim();
+  if(!email){err.innerText='Введите email';return} if(!pass){err.innerText='Введите пароль';return}
+  var found=null; for(var i=0;i<users.length;i++){ if(users[i].email.toLowerCase()===email){found=users[i];break} }
+  if(!found){err.innerText='Этот email не имеет доступа.';return} if(found.pass!==pass){err.innerText='Неверный пароль для Dar Service.';return}
+  pendingUser=found; generateCode(); err.innerText=''; hideAll(); document.getElementById('codeEmailText').innerText = found.email; document.getElementById('codeInput').value=''; document.getElementById('codeError').innerText=''; document.getElementById('view-code').classList.remove('hidden');
+}
+function loginStep2(){
+  var err=document.getElementById('codeError'); var code=document.getElementById('codeInput').value.trim();
+  if(code!==currentCode){err.innerText='Неверный код.';return}
+  var found=pendingUser; hideAll();
+  document.getElementById('headerBtns').innerHTML='<span style="font-weight:700;color:#0B5ED7;font-size:14px">'+found.display+'</span> <button class="btn btn-outline btn-small" onclick="logout()">Выйти</button>';
+  if(found.role==='admin'){document.getElementById('view-admin').classList.remove('hidden');renderAdmin();showAdminTab('admin')}
+  if(found.role==='manager'){document.getElementById('view-manager').classList.remove('hidden');document.getElementById('managerTitle').innerText='Кабинет менеджера — '+found.display;renderManager()}
+  if(found.role==='master'){document.getElementById('view-master').classList.remove('hidden');renderMaster(found.display)}
+}
+function resendCode(){generateCode();document.getElementById('codeError').innerText='Новый код отправлен на почту.'}
+function showAdminTab(tab){ document.getElementById('admin-tab-admin').classList.toggle('hidden',tab!=='admin'); document.getElementById('admin-tab-master').classList.toggle('hidden',tab!=='master'); document.getElementById('tab-admin').classList.toggle('active',tab==='admin'); document.getElementById('tab-master').classList.toggle('active',tab==='master'); if(tab==='master') renderMaster('Даниель', true); }
+function addService(){ var t=document.getElementById('newServiceTitle').value.trim(); var d=document.getElementById('newServiceDesc').value.trim(); if(!t){alert('Напиши название');return} services.push({t:t,d:d}); renderServices(); document.getElementById('newServiceTitle').value='';document.getElementById('newServiceDesc').value=''; alert('Услуга добавлена'); }
+function addUser(){ var email=document.getElementById('newUserEmail').value.trim().toLowerCase(); var name=document.getElementById('newUserName').value.trim(); var pass=document.getElementById('newUserPass').value.trim(); var role=document.getElementById('newUserRole').value; if(!email||!name||!pass){alert('Заполни email, имя и пароль');return} users.push({email:email,display:name,pass:pass,role:role}); renderAdmin(); alert('Сотрудник добавлен.'); }
+function contactsHtml(o){ var h=''; if(o.whatsapp) h+='<div class="contact-line">💬 WhatsApp: <span>'+o.whatsapp+'</span></div>'; if(o.viber) h+='<div class="contact-line">📞 Viber: <span>'+o.viber+'</span></div>'; if(o.instagram) h+='<div class="contact-line">📸 Instagram: <span>'+o.instagram+'</span></div>'; if(o.facebook) h+='<div class="contact-line">📘 Facebook: <span>'+o.facebook+'</span></div>'; if(o.telegram) h+='<div class="contact-line">✈️ Telegram: <span>'+o.telegram+'</span></div>'; return h; }
+function mediaHtml(o){ if(!o.media) return ''; if(o.mediaType==='video') return '<div class="order-media"><video controls src="'+o.media+'"></video></div>'; return '<div class="order-media"><img src="'+o.media+'"></div>'; }
+function voiceHtml(o){ if(!o.voice) return ''; return '<div style="margin-top:8px"><b style="font-size:13px">🎤 Голосовое клиента:</b><br><audio controls src="'+o.voice+'" style="width:100%;height:36px;margin-top:4px"></audio></div>'; }
+function orderCardHtml(o, isManager){
+  var html='<div class="card"><div class="flex"><b style="font-size:14px">'+o.name+' — '+(o.address||'Адрес не указан')+'</b><span class="badge '+(o.status==='Новая'?'badge-new':'badge-ok')+'">'+o.status+'</span></div>';
+  html+='<p style="margin:8px 0;font-size:13px">👤 '+o.name+'<br>📅 '+o.date+' в '+o.time+'<br>📞 <a href="tel:'+o.phone+'">'+o.phone+'</a><br>📍 '+(o.address||'Адрес не указан')+'<br>🔗 <a href="'+o.location+'" target="_blank">Локация клиента</a><br>📝 '+(o.desc||'Без описания')+'</p>';
+  html+=contactsHtml(o); html+=mediaHtml(o); html+=voiceHtml(o);
+  if(isManager && o.status==='Новая'){ html+='<div style="margin-top:10px"><select id="m-'+o.id+'">'+window._mastersOptions+'</select><input type="date" id="d-'+o.id+'"><input type="time" id="t-'+o.id+'"></div><div style="display:flex;gap:8px;margin-top:8px"><button class="btn btn-small" onclick="assign('+o.id+')">✅ Назначить</button><button class="btn btn-outline btn-small" onclick="reject('+o.id+')">❌ Отклонить</button></div>'; } else if(isManager){ html+='<p style="margin-top:8px;font-size:13px">Назначен: '+o.master+' | '+o.date+' '+o.time+'</p>'; } else { html+='<a class="btn btn-small" href="'+o.location+'" target="_blank" style="text-decoration:none;display:inline-block;margin-top:10px">🗺️ Открыть локацию</a>'; }
+  html+='</div>'; return html;
+}
+function renderMaster(displayName, isAdmin){ var list = orders.filter(function(o){return o.status!=='Новая' && o.master===displayName}); var target = isAdmin ? document.getElementById('adminMasterOrders') : document.getElementById('masterOrders'); if(!isAdmin){document.getElementById('masterTitle').innerText='Мои заказы — '+displayName} var html=''; for(var i=0;i<list.length;i++){ html+=orderCardHtml(list[i], false); } target.innerHTML = html || '<p>Нет назначенных заказов</p>'; }
+function renderManager(){ window._mastersOptions = users.filter(function(u){return u.role==='master'||u.role==='admin'}).map(function(u){return '<option>'+u.display+'</option>'}).join(''); var html=''; for(var i=0;i<orders.length;i++){ html+=orderCardHtml(orders[i], true); } document.getElementById('managerOrders').innerHTML=html; }
+function assign(id){for(var i=0;i<orders.length;i++){if(orders[i].id===id){orders[i].master=document.getElementById('m-'+id).value;orders[i].date=document.getElementById('d-'+id).value||'Завтра';orders[i].time=document.getElementById('t-'+id).value||'12:00';orders[i].status='Назначен';break}} renderManager(); alert('Назначено')}
+function reject(id){orders=orders.filter(function(o){return o.id!==id}); renderManager()}
+function renderAdmin(){ document.getElementById('usersList').innerHTML=users.map(function(u){return '<div style="padding:6px 0;border-bottom:1px solid #eee;font-size:13px">'+u.display+' — '+u.role+' • '+u.email+'</div>'}).join(''); var html='<h3 style="margin:14px 0 10px;font-size:16px">Все заявки</h3><div class="orders-grid">'; for(var i=0;i<orders.length;i++){ html+=orderCardHtml(orders[i], false); } html+='</div>'; document.getElementById('adminOrders').innerHTML=html; }
+</script>
+</body>
+</html>
