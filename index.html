@@ -7,85 +7,90 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:'Manrope',system-ui,sans-serif}
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Manrope',sans-serif}
 body{background:#F2F7FF;color:#0A2540}
-h1,h2,h3{font-family:'Unbounded',sans-serif;letter-spacing:-0.5px}
+h1,h2,h3{font-family:'Unbounded',sans-serif}
 .header{background:#fff;display:flex;justify-content:space-between;align-items:center;padding:10px 24px;box-shadow:0 4px 20px rgba(11,94,215,.10);position:sticky;top:0;z-index:10}
-.logo-img{height:52px;width:auto;object-fit:contain;border-radius:10px;display:block}
-.btn{background:#0B5ED7;color:#fff;border:none;padding:14px 22px;border-radius:12px;font-weight:800;cursor:pointer;box-shadow:0 6px 16px rgba(11,94,215,.28);transition:.2s}
-.btn:hover{transform:translateY(-1px)}
-.btn-outline{background:#fff;color:#0B5ED7;border:2px solid #0B5ED7;box-shadow:0 4px 12px rgba(11,94,215,.12)}
+.logo-img{height:52px;border-radius:10px}
+.btn{background:#0B5ED7;color:#fff;border:none;padding:14px 22px;border-radius:12px;font-weight:800;cursor:pointer;box-shadow:0 6px 16px rgba(11,94,215,.28)}
+.btn-outline{background:#fff;color:#0B5ED7;border:2px solid #0B5ED7}
 .btn-danger{background:#DC3545;color:#fff;border:none;padding:8px 14px;border-radius:8px;cursor:pointer;font-weight:700}
+.btn-wa{background:#25D366;color:#fff;border:none;padding:10px 16px;border-radius:10px;font-weight:800;cursor:pointer}
 .container{max-width:1100px;margin:0 auto;padding:24px}
 .card{background:#fff;border-radius:16px;padding:22px;box-shadow:0 6px 24px rgba(11,94,215,.08);margin-bottom:16px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
-.badge{font-size:12px;padding:5px 11px;border-radius:20px;font-weight:700;box-shadow:0 2px 8px rgba(0,0,0,.08)}
-.badge-new{background:#EAF2FF;color:#0B5ED7}.badge-ok{background:#E6F7EE;color:#0A7A42}
-input,select,textarea{width:100%;padding:13px;border:1.5px solid #D6E4FF;border-radius:12px;margin-top:8px;outline:none;font-size:15px;box-shadow:0 2px 8px rgba(11,94,215,.05)}
-input:focus{border-color:#0B5ED7;box-shadow:0 0 0 3px rgba(11,94,215,.12)}
+.badge{font-size:12px;padding:5px 11px;border-radius:20px;font-weight:700}
+.badge-new{background:#EAF2FF;color:#0B5ED7}.badge-ok{background:#E6F7EE;color:#0A7A42}.badge-urgent{background:#FFE6E6;color:#D00}
+input,select,textarea{width:100%;padding:13px;border:1.5px solid #D6E4FF;border-radius:12px;margin-top:8px;outline:none;font-size:15px}
 .hidden{display:none}
 .flex{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
 .order-img{width:100%;height:160px;object-fit:cover;border-radius:12px;background:#D6E4FF}
 label{font-size:13px;font-weight:700;margin-top:14px;display:block}
-.hero{position:relative;border-radius:22px;overflow:hidden;padding:56px 32px;color:#fff;background:#0B5ED7;min-height:360px;display:flex;align-items:center;box-shadow:0 12px 32px rgba(11,94,215,.22)}
+.hero{position:relative;border-radius:22px;overflow:hidden;padding:56px 32px;color:#fff;background:#0B5ED7;min-height:360px;display:flex;align-items:center}
 .hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.35}
 .hero-overlay{position:absolute;inset:0;background:linear-gradient(90deg, rgba(11,94,215,.95) 0%, rgba(11,94,215,.75) 45%, rgba(11,94,215,.25) 100%)}
 .hero-content{position:relative;z-index:2;max-width:640px}
-.hero-content h1{font-size:34px;line-height:1.25;font-weight:700;text-shadow:0 4px 18px rgba(0,0,0,.25)}
-.hero-content p{margin:16px 0 28px;font-size:17px;line-height:1.5;opacity:.92;text-shadow:0 2px 10px rgba(0,0,0,.20)}
-.hero-badge{display:inline-block;background:rgba(255,255,255,.18);padding:7px 12px;border-radius:20px;font-size:13px;font-weight:700;margin-bottom:18px}
-.hero-btns{display:flex;gap:14px;align-items:center;justify-content:flex-start;flex-wrap:wrap}
-.hero-btns .btn{height:54px;display:inline-flex;align-items:center;justify-content:center;padding:0 28px;font-size:16px;min-width:190px}
+.hero-content h1{font-size:32px;line-height:1.25;text-shadow:0 4px 18px rgba(0,0,0,.25)}
+.hero-content p{margin:16px 0 28px;font-size:17px}
+.hero-btns{display:flex;gap:14px;flex-wrap:wrap}
+.hero-btns .btn{height:54px;display:inline-flex;align-items:center;padding:0 28px;min-width:190px;justify-content:center}
 .tab{padding:10px 16px;border-radius:20px;border:2px solid #D6E4FF;background:#fff;cursor:pointer;font-weight:700;color:#0B5ED7}
-.tab.active{background:#0B5ED7;color:#fff;border-color:#0B5ED7}
-.google-logo{font-size:28px;font-weight:800;margin-bottom:8px} .google-logo span:nth-child(1){color:#4285F4} .google-logo span:nth-child(2){color:#EA4335} .google-logo span:nth-child(3){color:#FBBC05} .google-logo span:nth-child(4){color:#4285F4} .google-logo span:nth-child(5){color:#34A853} .google-logo span:nth-child(6){color:#EA4335}
-@media(max-width:600px){.hero-content h1{font-size:26px}.hero-btns .btn{width:100%;min-width:0}}
+.tab.active{background:#0B5ED7;color:#fff}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:10px 14px;border-radius:20px;border:2px solid #D6E4FF;background:#fff;cursor:pointer;font-weight:700;font-size:14px}
+.chip.active{background:#0B5ED7;color:#fff;border-color:#0B5ED7}
+.voice-box{background:#F2F7FF;border:2px dashed #0B5ED7;border-radius:12px;padding:14px;text-align:center;margin-top:10px}
+.google-logo{font-size:28px;font-weight:800} .google-logo span:nth-child(1){color:#4285F4} .google-logo span:nth-child(2){color:#EA4335} .google-logo span:nth-child(3){color:#FBBC05} .google-logo span:nth-child(4){color:#4285F4} .google-logo span:nth-child(5){color:#34A853} .google-logo span:nth-child(6){color:#EA4335}
 </style>
 </head>
 <body>
-<div class="header">
-<img class="logo-img" src="logo.jpg" alt="DAR SERVICE" onerror="this.style.display='none';document.getElementById('logoText').style.display='block'">
-<div id="logoText" style="display:none;font-family:'Unbounded';font-weight:800;font-size:20px;color:#0B5ED7">DAR SERVICE</div>
-<div id="headerBtns"><button class="btn btn-outline" onclick="showLogin()">Кабинет Сотрудника</button> <button class="btn" onclick="showClient()">Заявка Клиента</button></div>
-</div>
+<div class="header"><img class="logo-img" src="logo.jpg" alt="DAR SERVICE" onerror="this.style.display='none'"><div id="headerBtns"><button class="btn btn-outline" onclick="showLogin()">Кабинет Сотрудника</button> <button class="btn" onclick="showClient()">Заявка Клиента</button></div></div>
 
 <div id="view-client" class="container">
-<div class="hero">
-<img class="hero-bg" src="https://images.unsplash.com/photo-1530124566582-a618bc2615dc?w=1200&q=80">
-<div class="hero-overlay"></div>
-<div class="hero-content"><span class="hero-badge">🔧 Dar Service • Тбилиси</span><h1>Обслуживание и ремонт Газовых котлов а также ремонт плат от бытовой техники</h1><p>Диагностика, ремонт и обслуживание — с гарантией.</p><div class="hero-btns"><button class="btn" style="background:#fff;color:#0B5ED7" onclick="document.getElementById('orderForm').scrollIntoView({behavior:'smooth'})">Записаться</button><button class="btn" style="background:transparent;color:#fff;border:2px solid rgba(255,255,255,.7)" onclick="alert('Звонок менеджеру')">📞 Позвонить Менеджеру</button></div></div>
-</div>
-
-<h2 style="margin:26px 0 16px;font-size:22px">Наши услуги</h2>
-<div id="services" class="grid"></div>
-<div id="emptyServices" class="card" style="text-align:center;color:#888">Пока нет добавленных услуг.<br><span style="font-size:13px">Админ добавит их позже.</span></div>
+<div class="hero"><img class="hero-bg" src="https://images.unsplash.com/photo-1530124566582-a618bc2615dc?w=1200&q=80"><div class="hero-overlay"></div><div class="hero-content"><span style="background:rgba(255,255,255,.18);padding:7px 12px;border-radius:20px;font-size:13px;font-weight:700">🔧 Dar Service • Тбилиси</span><h1 style="margin-top:16px">Обслуживание и ремонт Газовых котлов а также ремонт плат от бытовой техники</h1><p>Диагностика, ремонт и обслуживание — с гарантией.</p><div class="hero-btns"><button class="btn" style="background:#fff;color:#0B5ED7" onclick="document.getElementById('orderForm').scrollIntoView({behavior:'smooth'})">Записаться</button><button class="btn" style="background:transparent;color:#fff;border:2px solid rgba(255,255,255,.7)">📞 Позвонить Менеджеру</button></div></div></div>
+<h2 style="margin:26px 0 16px">Наши услуги</h2><div id="services" class="grid"></div><div id="emptyServices" class="card" style="text-align:center;color:#888">Пока нет добавленных услуг.</div>
 
 <div class="card" id="orderForm" style="margin-top:20px"><h3>Записаться на ремонт</h3><p style="color:#666;font-size:14px">Менеджер перезвонит вам и подтвердит время</p>
 <label>1. Ваше имя *</label><input id="cName" placeholder="Как к вам обращаться?">
 <label>2. Ваш номер *</label><input id="cPhone" placeholder="+995 555 00 00 00" type="tel">
 <label>3. Адрес *</label><input id="cAddress" placeholder="Тбилиси, ул. Руставели 12, кв 45">
 <label>4. Локация *</label><input id="cLocation" placeholder="Вставьте ссылку на локацию (Google Maps / 2GIS)">
-<label>Описание проблемы <span style="font-weight:400;color:#888">(по желанию)</span></label><textarea id="cDesc" placeholder="Что случилось с котлом?"></textarea>
-<button class="btn" style="margin-top:18px;width:100%;font-size:16px;height:54px" onclick="sendOrder()">Записаться</button><p id="orderOk" style="color:green;margin-top:10px"></p></div>
+<label>5. Как с вами связаться?</label>
+<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:8px">
+<button type="button" class="chip active" id="chip-call" onclick="setContact('Звонок')">📞 Звонок</button>
+<button type="button" class="chip" id="chip-wa" onclick="setContact('WhatsApp')">💚 WhatsApp</button>
+<button type="button" class="chip" id="chip-tg" onclick="setContact('Telegram')">✈️ Telegram</button>
+</div>
+<label>6. Что за техника? (доп. информация)</label><input id="cTech" placeholder="Например: Котел Bosch Condens 7000, 2 года, ошибка E01">
+<label>Срочно?</label><select id="cUrgent"><option value="Нет">Нет, можно завтра / послезавтра</option><option value="Да">🔴 Да, срочно сегодня</option></select>
+<label>Описание проблемы</label><textarea id="cDesc" placeholder="Что случилось с котлом?"></textarea>
+<div class="voice-box"><b>🎤 Голосовое сообщение</b><p style="font-size:13px;color:#666;margin:6px 0">Нажмите и расскажите что случилось — мастер услышит</p><button type="button" class="btn" id="voiceBtn" onclick="toggleVoice()">🎤 Записать голосовое</button><p id="voiceStatus" style="font-size:13px;margin-top:8px;color:#0B5ED7"></p><audio id="voicePlayer" controls style="width:100%;margin-top:8px;display:none"></audio></div>
+<button class="btn" style="margin-top:18px;width:100%;height:54px" onclick="sendOrder()">Записаться</button><p id="orderOk" style="color:green;margin-top:10px"></p>
+<p style="font-size:13px;color:#888;margin-top:12px;text-align:center">Или напишите нам сразу в WhatsApp: <b style="color:#25D366">💚 Написать в WhatsApp</b></p>
+</div>
 </div>
 
-<div id="view-login" class="container hidden"><div class="card" style="max-width:480px;margin:40px auto;text-align:center"><div class="google-logo"><span>G</span><span>o</span><span>o</span><span>g</span><span>l</span><span>e</span></div><h2>Вход</h2><p style="font-size:14px;color:#555;margin:8px 0">Используйте аккаунт Dar Service<br>для перехода в кабинет сотрудника</p><div style="text-align:left"><label>Адрес электронной почты</label><input id="loginEmail" type="email" placeholder="example@gmail.com"><label>Пароль Dar Service (не от Gmail)</label><input id="loginPass" type="password" placeholder="Введите пароль"></div><button class="btn" style="width:100%;margin-top:18px;height:52px" onclick="login()">Далее</button><p id="loginErr" style="color:red;margin-top:10px"></p><p style="font-size:12px;color:#888;margin-top:14px">Доступ только для сотрудников.</p><button class="btn btn-outline" style="width:100%;margin-top:12px" onclick="showClient()">← Вернуться к заявке клиента</button></div></div>
-
-<div id="view-master" class="container hidden"><div class="flex"><h2 id="masterTitle">Мои заказы — Мастер</h2><button class="btn btn-outline" onclick="logout()">Выйти</button></div><div id="masterOrders" style="margin-top:16px"></div></div>
-<div id="view-manager" class="container hidden"><div class="flex"><h2 id="managerTitle">Кабинет менеджера</h2><button class="btn btn-outline" onclick="logout()">Выйти</button></div><p style="color:#666;margin:8px 0">Новые заявки от клиентов. Назначь мастера и время.</p><div id="managerOrders" style="margin-top:16px"></div></div>
-
-<div id="view-admin" class="container hidden"><div class="flex"><h2>Панель — Даниель (Админ + Мастер)</h2><button class="btn btn-outline" onclick="logout()">Выйти</button></div>
-<div style="display:flex;gap:10px;margin:16px 0;flex-wrap:wrap"><button class="tab active" id="tab-admin" onclick="showAdminTab('admin')">👑 Админ-панель</button><button class="tab" id="tab-master" onclick="showAdminTab('master')">🔧 Мои заказы как мастера</button></div>
-<div id="admin-tab-admin"><div class="card"><h3>➕ Добавить услугу</h3><input id="newServiceTitle" placeholder="Название услуги"><input id="newServiceDesc" placeholder="Описание услуги"><input id="newServicePrice" placeholder="Цена, например: от 50 ₾"><button class="btn" style="margin-top:12px" onclick="addService()">Добавить услугу</button></div>
-<div class="card"><h3>👥 Сотрудники</h3><div id="usersList" style="margin:12px 0"></div><h4 style="margin-top:16px">Добавить сотрудника по email</h4><input id="newUserEmail" placeholder="Email, например: new@gmail.com"><input id="newUserName" placeholder="Имя, например: Леван"><select id="newUserRole"><option value="master">Мастер</option><option value="manager">Менеджер</option></select><button class="btn" style="margin-top:12px" onclick="addUser()">Добавить сотрудника</button></div><div id="adminOrders"></div></div>
-<div id="admin-tab-master" class="hidden"><div id="adminMasterOrders"></div></div></div>
+<div id="view-login" class="container hidden"><div class="card" style="max-width:480px;margin:40px auto;text-align:center"><div class="google-logo"><span>G</span><span>o</span><span>o</span><span>g</span><span>l</span><span>e</span></div><h2>Вход</h2><p style="font-size:14px;color:#555">Используйте аккаунт Dar Service</p><div style="text-align:left"><label>Email</label><input id="loginEmail" type="email" placeholder="example@gmail.com"><label>Пароль Dar Service</label><input id="loginPass" type="password" placeholder="Dar1234"></div><button class="btn" style="width:100%;margin-top:18px;height:52px" onclick="login()">Далее</button><p id="loginErr" style="color:red;margin-top:10px"></p><button class="btn btn-outline" style="width:100%;margin-top:12px" onclick="showClient()">← Вернуться</button></div></div>
+<div id="view-master" class="container hidden"><div class="flex"><h2 id="masterTitle">Мои заказы</h2><button class="btn btn-outline" onclick="logout()">Выйти</button></div><div id="masterOrders" style="margin-top:16px"></div></div>
+<div id="view-manager" class="container hidden"><div class="flex"><h2 id="managerTitle">Кабинет менеджера</h2><button class="btn btn-outline" onclick="logout()">Выйти</button></div><div id="managerOrders" style="margin-top:16px"></div></div>
+<div id="view-admin" class="container hidden"><div class="flex"><h2>Панель — Даниель (Админ + Мастер)</h2><button class="btn btn-outline" onclick="logout()">Выйти</button></div><div style="display:flex;gap:10px;margin:16px 0;flex-wrap:wrap"><button class="tab active" id="tab-admin" onclick="showAdminTab('admin')">👑 Админ-панель</button><button class="tab" id="tab-master" onclick="showAdminTab('master')">🔧 Мои заказы как мастера</button></div><div id="admin-tab-admin"><div class="card"><h3>➕ Добавить услугу</h3><input id="newServiceTitle" placeholder="Название услуги"><input id="newServiceDesc" placeholder="Описание услуги"><input id="newServicePrice" placeholder="Цена, например: от 50 ₾"><button class="btn" style="margin-top:12px" onclick="addService()">Добавить услугу</button></div><div class="card"><h3>👥 Сотрудники</h3><div id="usersList"></div><h4 style="margin-top:16px">Добавить сотрудника</h4><input id="newUserEmail" placeholder="Email"><input id="newUserName" placeholder="Имя"><select id="newUserRole"><option value="master">Мастер</option><option value="manager">Менеджер</option></select><button class="btn" style="margin-top:12px" onclick="addUser()">Добавить</button></div><div id="adminOrders"></div></div><div id="admin-tab-master" class="hidden"><div id="adminMasterOrders"></div></div></div>
 
 <script>
 const SUPABASE_URL="https://zmhqmsshiutvwyxrbmtx.supabase.co";
 const SUPABASE_KEY="sb_publishable_gSijs3yemyAsllfjIG7jNQ_hyzhZSJN";
 const supabaseClient=supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 const ADMIN_PASS="Dar1234";
-let services=[],orders=[],users=[],currentUser=null;
+let services=[],orders=[],users=[],currentUser=null, contactMethod='Звонок', mediaRecorder=null, audioChunks=[], hasVoice=false;
+function setContact(v){contactMethod=v;['call','wa','tg'].forEach(k=>document.getElementById('chip-'+k).classList.remove('active')); if(v==='Звонок') document.getElementById('chip-call').classList.add('active'); if(v==='WhatsApp') document.getElementById('chip-wa').classList.add('active'); if(v==='Telegram') document.getElementById('chip-tg').classList.add('active')}
+async function toggleVoice(){
+  if(mediaRecorder && mediaRecorder.state==='recording'){mediaRecorder.stop();document.getElementById('voiceBtn').innerText='🎤 Записать заново';document.getElementById('voiceStatus').innerText='✅ Голосовое записано';return}
+  try{
+    let stream=await navigator.mediaDevices.getUserMedia({audio:true});
+    mediaRecorder=new MediaRecorder(stream); audioChunks=[];
+    mediaRecorder.ondataavailable=e=>audioChunks.push(e.data);
+    mediaRecorder.onstop=()=>{let blob=new Blob(audioChunks,{type:'audio/webm'});let url=URL.createObjectURL(blob);let p=document.getElementById('voicePlayer');p.src=url;p.style.display='block';hasVoice=true};
+    mediaRecorder.start(); document.getElementById('voiceBtn').innerText='⏹️ Стоп — закончить'; document.getElementById('voiceStatus').innerText='🔴 Идёт запись... говорите';
+  }catch(e){alert('Разреши доступ к микрофону в Safari')}
+}
 async function loadAll(){
   let s=await supabaseClient.from('services').select('*').order('id',{ascending:true}); services=s.data||[];
   let o=await supabaseClient.from('orders').select('*').order('id',{ascending:false}); orders=o.data||[];
@@ -93,71 +98,30 @@ async function loadAll(){
   renderServices();
 }
 loadAll();
-function renderServices(){
-  document.getElementById('emptyServices').style.display=services.length===0?'block':'none';
-  document.getElementById('services').innerHTML=services.map(s=>`<div class="card"><h3>${s.title}</h3><p style="color:#666;margin:8px 0">${s.description||''}</p><b style="color:#0B5ED7">${s.price||''}</b></div>`).join('');
-}
-async function addService(){
-  const t=document.getElementById('newServiceTitle').value.trim(); const d=document.getElementById('newServiceDesc').value.trim(); const p=document.getElementById('newServicePrice').value.trim();
-  if(!t){alert('Напиши название услуги');return}
-  await supabaseClient.from('services').insert([{title:t,description:d,price:p}]);
-  document.getElementById('newServiceTitle').value='';document.getElementById('newServiceDesc').value='';document.getElementById('newServicePrice').value='';
-  await loadAll(); alert('Услуга добавлена — теперь навсегда и у всех!');
-}
+function renderServices(){document.getElementById('emptyServices').style.display=services.length===0?'block':'none';document.getElementById('services').innerHTML=services.map(s=>`<div class="card"><h3>${s.title}</h3><p style="color:#666;margin:8px 0">${s.description||''}</p><b style="color:#0B5ED7">${s.price||''}</b></div>`).join('')}
+async function addService(){const t=document.getElementById('newServiceTitle').value.trim();const d=document.getElementById('newServiceDesc').value.trim();const p=document.getElementById('newServicePrice').value.trim();if(!t){alert('Напиши название');return}await supabaseClient.from('services').insert([{title:t,description:d,price:p}]);document.getElementById('newServiceTitle').value='';document.getElementById('newServiceDesc').value='';document.getElementById('newServicePrice').value='';await loadAll();alert('Услуга добавлена!')}
 async function sendOrder(){
-  const name=document.getElementById('cName').value.trim(); const phone=document.getElementById('cPhone').value.trim(); const address=document.getElementById('cAddress').value.trim(); const loc=document.getElementById('cLocation').value.trim(); const desc=document.getElementById('cDesc').value.trim();
+  const name=document.getElementById('cName').value.trim();const phone=document.getElementById('cPhone').value.trim();const address=document.getElementById('cAddress').value.trim();const loc=document.getElementById('cLocation').value.trim();const tech=document.getElementById('cTech').value.trim();const urgent=document.getElementById('cUrgent').value;const desc=document.getElementById('cDesc').value.trim();
   if(!name||!phone||!address||!loc){alert('Заполни: имя, номер, адрес и локацию');return}
-  let {error}=await supabaseClient.from('orders').insert([{name,phone,address,location:loc,description:desc||'Без описания',status:'Новая'}]);
+  let fullDesc=`Связь: ${contactMethod} | Техника: ${tech||'-'} | Срочно: ${urgent} | Голосовое: ${hasVoice?'Да ✅':'Нет'} | Описание: ${desc||'Без описания'}`;
+  let {error}=await supabaseClient.from('orders').insert([{name,phone,address,location:loc,description:fullDesc,status:'Новая'}]);
   if(error){alert('Ошибка: '+error.message);return}
   document.getElementById('orderOk').innerText="✅ Спасибо, "+name+"! Заявка отправлена. Менеджер перезвонит вам.";
-  ['cName','cPhone','cAddress','cLocation','cDesc'].forEach(id=>document.getElementById(id).value=''); await loadAll();
+  ['cName','cPhone','cAddress','cLocation','cTech','cDesc'].forEach(id=>document.getElementById(id).value='');hasVoice=false;document.getElementById('voicePlayer').style.display='none';document.getElementById('voiceStatus').innerText='';await loadAll();
 }
 function showClient(){hideAll();document.getElementById('view-client').classList.remove('hidden')}
 function showLogin(){hideAll();document.getElementById('view-login').classList.remove('hidden')}
 function hideAll(){['view-client','view-login','view-master','view-manager','view-admin'].forEach(id=>document.getElementById(id).classList.add('hidden'))}
 function logout(){currentUser=null;hideAll();document.getElementById('view-client').classList.remove('hidden');document.getElementById('headerBtns').innerHTML='<button class="btn btn-outline" onclick="showLogin()">Кабинет Сотрудника</button> <button class="btn" onclick="showClient()">Заявка Клиента</button>'}
-async function login(){
-  const email=document.getElementById('loginEmail').value.trim().toLowerCase(); const pass=document.getElementById('loginPass').value.trim();
-  document.getElementById('loginErr').innerText='';
-  if(!email||!pass){document.getElementById('loginErr').innerText='Введите email и пароль';return}
-  await loadAll();
-  const found=users.find(x=>x.email.toLowerCase()===email);
-  if(!found){document.getElementById('loginErr').innerText='Этот email не имеет доступа к Dar Service.';return}
-  if(pass!==ADMIN_PASS){document.getElementById('loginErr').innerText='Неверный пароль для Dar Service.';return}
-  currentUser=found; hideAll();
-  document.getElementById('headerBtns').innerHTML='<span style="font-weight:700;color:#0B5ED7">'+found.name+' • '+found.role.toUpperCase()+'</span> <button class="btn btn-outline" onclick="logout()">Выйти</button>';
-  if(found.role==='admin'){document.getElementById('view-admin').classList.remove('hidden');renderAdmin();showAdminTab('admin')}
-  if(found.role==='manager'){document.getElementById('view-manager').classList.remove('hidden');document.getElementById('managerTitle').innerText='Кабинет менеджера — '+found.name;renderManager()}
-  if(found.role==='master'){document.getElementById('view-master').classList.remove('hidden');renderMaster(found.name)}
-}
+async function login(){const email=document.getElementById('loginEmail').value.trim().toLowerCase();const pass=document.getElementById('loginPass').value.trim();document.getElementById('loginErr').innerText='';if(!email||!pass){document.getElementById('loginErr').innerText='Введите email и пароль';return}await loadAll();const found=users.find(x=>x.email.toLowerCase()===email);if(!found){document.getElementById('loginErr').innerText='Этот email не имеет доступа.';return}if(pass!==ADMIN_PASS){document.getElementById('loginErr').innerText='Неверный пароль.';return}currentUser=found;hideAll();document.getElementById('headerBtns').innerHTML='<span style="font-weight:700;color:#0B5ED7">'+found.name+' • '+found.role.toUpperCase()+'</span> <button class="btn btn-outline" onclick="logout()">Выйти</button>';if(found.role==='admin'){document.getElementById('view-admin').classList.remove('hidden');renderAdmin();showAdminTab('admin')}if(found.role==='manager'){document.getElementById('view-manager').classList.remove('hidden');document.getElementById('managerTitle').innerText='Кабинет менеджера — '+found.name;renderManager()}if(found.role==='master'){document.getElementById('view-master').classList.remove('hidden');renderMaster(found.name)}}
 function showAdminTab(tab){document.getElementById('admin-tab-admin').classList.toggle('hidden',tab!=='admin');document.getElementById('admin-tab-master').classList.toggle('hidden',tab!=='master');document.getElementById('tab-admin').classList.toggle('active',tab==='admin');document.getElementById('tab-master').classList.toggle('active',tab==='master');if(tab==='master') renderMaster('Даниель',true)}
-async function addUser(){
-  const email=document.getElementById('newUserEmail').value.trim().toLowerCase(); const name=document.getElementById('newUserName').value.trim(); const role=document.getElementById('newUserRole').value;
-  if(!email||!name){alert('Заполни email и имя');return}
-  await supabaseClient.from('staff').insert([{email,name,role}]);
-  document.getElementById('newUserEmail').value='';document.getElementById('newUserName').value=''; await loadAll(); renderAdmin();
-}
-async function deleteUser(email){
-  if(email==='dartini.m.sounds@gmail.com'){alert('Нельзя удалить главного админа');return}
-  if(!confirm('Удалить '+email+'?')) return;
-  await supabaseClient.from('staff').delete().eq('email',email); await loadAll(); renderAdmin();
-}
-function renderMaster(displayName,isAdmin=false){
-  const list=orders.filter(o=>o.status!=='Новая' && o.master===displayName);
-  const target=isAdmin?document.getElementById('adminMasterOrders'):document.getElementById('masterOrders');
-  if(!isAdmin){document.getElementById('masterTitle').innerText='Мои заказы — '+displayName}
-  target.innerHTML=list.map(o=>`<div class="card"><div class="flex"><b>${o.address}</b><span class="badge badge-ok">${o.status}</span></div><img class="order-img" src="https://images.unsplash.com/photo-1581092160562-40aa08e78837?w=600"><p style="margin:10px 0">👤 Клиент: ${o.name}<br>📅 ${o.date} в ${o.time}<br>📞 <a href="tel:${o.phone}">${o.phone}</a><br>📍 ${o.address}<br>📝 ${o.description}</p><div class="flex"><a class="btn" href="${o.location}" target="_blank" style="text-decoration:none">🗺️ Открыть локацию</a><button class="btn btn-outline" onclick="alert('Позвонить: ${o.phone}')">📞 Позвонить</button></div></div>`).join('')||'<p>Нет назначенных заказов</p>';
-}
-function renderManager(){
-  const masters=users.filter(u=>u.role==='master'||u.role==='admin').map(u=>`<option>${u.name}</option>`).join('');
-  document.getElementById('managerOrders').innerHTML=orders.map(o=>`<div class="card"><div class="flex"><b>${o.name} — ${o.address}</b><span class="badge badge-new">${o.status}</span></div><p style="margin:10px 0">📞 ${o.phone}<br>📍 ${o.address}<br>🔗 <a href="${o.location}" target="_blank">Локация клиента</a><br>📝 ${o.description}</p>${o.status==='Новая'?`<div class="flex"><select id="m-${o.id}">${masters}</select><input type="date" id="d-${o.id}"><input type="time" id="t-${o.id}"></div><div class="flex" style="margin-top:10px"><button class="btn" onclick="assign(${o.id})">✅ Назначить</button><button class="btn btn-outline" onclick="reject(${o.id})">❌ Отклонить</button></div>`: `<p>Назначен: ${o.master} | ${o.date} ${o.time}</p>`}</div>`).join('');
-}
+async function addUser(){const email=document.getElementById('newUserEmail').value.trim().toLowerCase();const name=document.getElementById('newUserName').value.trim();const role=document.getElementById('newUserRole').value;if(!email||!name){alert('Заполни email и имя');return}await supabaseClient.from('staff').insert([{email,name,role}]);document.getElementById('newUserEmail').value='';document.getElementById('newUserName').value='';await loadAll();renderAdmin()}
+async function deleteUser(email){if(email==='dartini.m.sounds@gmail.com'){alert('Нельзя удалить главного админа');return}if(!confirm('Удалить '+email+'?'))return;await supabaseClient.from('staff').delete().eq('email',email);await loadAll();renderAdmin()}
+function renderMaster(displayName,isAdmin=false){const list=orders.filter(o=>o.status!=='Новая'&&o.master===displayName);const target=isAdmin?document.getElementById('adminMasterOrders'):document.getElementById('masterOrders');if(!isAdmin)document.getElementById('masterTitle').innerText='Мои заказы — '+displayName;target.innerHTML=list.map(o=>`<div class="card"><div class="flex"><b>${o.address}</b><span class="badge badge-ok">${o.status}</span></div><img class="order-img" src="https://images.unsplash.com/photo-1581092160562-40aa08e78837?w=600"><p style="margin:10px 0">👤 ${o.name}<br>📅 ${o.date} в ${o.time}<br>📞 <a href="tel:${o.phone}">${o.phone}</a><br>📍 ${o.address}<br>📝 ${o.description}</p><div class="flex"><a class="btn" href="${o.location}" target="_blank" style="text-decoration:none">🗺️ Открыть локацию</a><a class="btn-wa" href="https://wa.me/${o.phone.replace(/[^0-9]/g,'')}" target="_blank" style="text-decoration:none">💚 WhatsApp</a><button class="btn btn-outline" onclick="alert('Позвонить: ${o.phone}')">📞 Позвонить</button></div></div>`).join('')||'<p>Нет заказов</p>'}
+function renderManager(){const masters=users.filter(u=>u.role==='master'||u.role==='admin').map(u=>`<option>${u.name}</option>`).join('');document.getElementById('managerOrders').innerHTML=orders.map(o=>`<div class="card"><div class="flex"><b>${o.name} — ${o.address}</b><span class="badge badge-new">${o.status}</span></div><p style="margin:10px 0">📞 ${o.phone}<br>📍 ${o.address}<br>🔗 <a href="${o.location}" target="_blank">Локация</a><br>📝 ${o.description}</p><div class="flex"><a class="btn-wa" href="https://wa.me/${o.phone.replace(/[^0-9]/g,'')}" target="_blank" style="text-decoration:none">💚 WhatsApp клиенту</a></div>${o.status==='Новая'?`<div class="flex" style="margin-top:10px"><select id="m-${o.id}">${masters}</select><input type="date" id="d-${o.id}"><input type="time" id="t-${o.id}"></div><div class="flex" style="margin-top:10px"><button class="btn" onclick="assign(${o.id})">✅ Назначить</button><button class="btn btn-outline" onclick="reject(${o.id})">❌ Отклонить</button></div>`: `<p>Назначен: ${o.master} | ${o.date} ${o.time}</p>`}</div>`).join('')}
 async function assign(id){const o=orders.find(x=>x.id===id);o.master=document.getElementById('m-'+id).value;o.date=document.getElementById('d-'+id).value||'Завтра';o.time=document.getElementById('t-'+id).value||'12:00';o.status='Назначен';await supabaseClient.from('orders').update({master:o.master,date:o.date,time:o.time,status:'Назначен'}).eq('id',id);await loadAll();renderManager();alert('Назначено: '+o.master)}
 async function reject(id){await supabaseClient.from('orders').delete().eq('id',id);await loadAll();renderManager()}
-function renderAdmin(){
-  document.getElementById('usersList').innerHTML=users.map(u=>`<div class="flex" style="padding:10px 0;border-bottom:1px solid #eee"><span><b>${u.name}</b> — ${u.role} • ${u.email}</span>${u.email!=='dartini.m.sounds@gmail.com'?`<button class="btn-danger" onclick="deleteUser('${u.email}')">Удалить</button>`:'<span style="font-size:12px;color:#888">главный админ</span>'}</div>`).join('');
-  document.getElementById('adminOrders').innerHTML='<h3 style="margin:16px 0">Все заявки (видит только админ)</h3>'+orders.map(o=>`<div class="card">${o.name} — ${o.address} — ${o.phone} — ${o.master} — ${o.status}</div>`).join('');
-}
+function renderAdmin(){document.getElementById('usersList').innerHTML=users.map(u=>`<div class="flex" style="padding:10px 0;border-bottom:1px solid #eee"><span><b>${u.name}</b> — ${u.role} • ${u.email}</span>${u.email!=='dartini.m.sounds@gmail.com'?`<button class="btn-danger" onclick="deleteUser('${u.email}')">Удалить</button>`:'<span style="font-size:12px;color:#888">главный админ</span>'}</div>`).join('');document.getElementById('adminOrders').innerHTML='<h3 style="margin:16px 0">Все заявки</h3>'+orders.map(o=>`<div class="card">${o.name} — ${o.address} — ${o.phone} — ${o.master} — ${o.status}<br><small>${o.description}</small></div>`).join('')}
 </script>
 </body>
 </html>
