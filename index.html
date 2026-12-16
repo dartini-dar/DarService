@@ -17,9 +17,10 @@ h1,h2,h3{font-family:'Unbounded',sans-serif}
 .btn-outline{background:#fff;color:#0B5ED7;border:2px solid #0B5ED7}
 .btn-danger{background:#DC3545;color:#fff;border:none;padding:8px 14px;border-radius:8px;cursor:pointer;font-weight:700}
 .gear-btn{background:#F2F7FF;border:1px solid #D6E4FF;width:42px;height:42px;border-radius:12px;font-size:20px;cursor:pointer}
-.gear-menu{position:absolute;top:60px;right:12px;background:#fff;border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.15);padding:8px;z-index:50;width:220px}
-.gear-menu a,.gear-menu button{display:block;width:100%;text-align:left;padding:12px;border:none;background:#fff;cursor:pointer;font-weight:700;border-radius:10px;font-size:14px}
-.gear-menu a:hover,.gear-menu button:hover{background:#F2F7FF}
+.gear-menu{position:absolute;top:60px;right:12px;background:#fff;border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.15);padding:10px;z-index:50;width:230px}
+.gear-menu b{font-size:12px;color:#888;padding:6px 10px;display:block}
+.gear-menu button{display:block;width:100%;text-align:left;padding:12px;border:none;background:#fff;cursor:pointer;font-weight:700;border-radius:10px;font-size:14px}
+.gear-menu button:hover,.gear-menu button.active{background:#EAF2FF}
 .container{max-width:1100px;margin:0 auto;padding:24px}
 .card{background:#fff;border-radius:16px;padding:22px;box-shadow:0 6px 24px rgba(11,94,215,.08);margin-bottom:16px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
@@ -42,19 +43,20 @@ label{font-size:13px;font-weight:700;margin-top:14px;display:block}
 .contact-chip.active{background:#0B5ED7;color:#fff;border-color:#0B5ED7}
 .voice-box{background:#F2F7FF;border:2px dashed #0B5ED7;border-radius:12px;padding:14px;text-align:center;margin-top:10px}
 .footer{padding:20px;text-align:center;color:#888;font-size:12px}
+.google-logo{font-size:32px;font-weight:800;letter-spacing:-1px} .google-logo span:nth-child(1){color:#4285F4} .google-logo span:nth-child(2){color:#EA4335} .google-logo span:nth-child(3){color:#FBBC05} .google-logo span:nth-child(4){color:#4285F4} .google-logo span:nth-child(5){color:#34A853} .google-logo span:nth-child(6){color:#EA4335}
 </style>
 </head>
 <body>
-
-<!-- ВЕРХ: ЛОГОТИП + ТЕКСТ + ШЕСТЕРЕНКА -->
 <div class="header">
 <img class="logo-img" src="logo.jpg" alt="DAR SERVICE" onerror="this.style.display='none'">
-<div class="header-text">Честное обслуживание и ремонт котлов с гарантией.</div>
+<div class="header-text" data-i="headerText">Честное обслуживание и ремонт котлов с гарантией.</div>
 <button class="gear-btn" onclick="toggleGear()">⚙️</button>
 <div id="gearMenu" class="gear-menu hidden">
-<button onclick="document.getElementById('orderForm').scrollIntoView({behavior:'smooth'});toggleGear()">📝 Заявка</button>
-<button onclick="showLogin();toggleGear()">👤 Вход для сотрудников</button>
-<button onclick="toggleGear()">❌ Закрыть</button>
+<b data-i="langTitle">Язык сайта / Language / ენა</b>
+<button id="lang-ru" class="active" onclick="setLang('ru')">🇷🇺 Русский</button>
+<button id="lang-en" onclick="setLang('en')">🇬🇧 English</button>
+<button id="lang-ka" onclick="setLang('ka')">🇬🇪 ქართული</button>
+<button onclick="toggleGear()" data-i="close">❌ Закрыть</button>
 </div>
 </div>
 
@@ -63,60 +65,72 @@ label{font-size:13px;font-weight:700;margin-top:14px;display:block}
 <img class="hero-bg" src="https://images.unsplash.com/photo-1530124566582-a618bc2615dc?w=1200&q=80">
 <div class="hero-overlay"></div>
 <div class="hero-content">
-<h1>Обслуживание и ремонт газовых котлов</h1>
+<h1 data-i="heroTitle">Обслуживание и ремонт газовых котлов</h1>
 <div class="hero-btns">
-<button class="btn" style="background:#fff;color:#0B5ED7" onclick="document.getElementById('orderForm').scrollIntoView({behavior:'smooth'})">Записаться</button>
-<button class="btn" style="background:transparent;color:#fff;border:2px solid rgba(255,255,255,.8)">📞 Позвонить Менеджеру</button>
+<button class="btn" style="background:#fff;color:#0B5ED7" onclick="document.getElementById('orderForm').scrollIntoView({behavior:'smooth'})" data-i="bookBtn">Записаться</button>
+<button class="btn" style="background:transparent;color:#fff;border:2px solid rgba(255,255,255,.8)" data-i="callBtn">📞 Позвонить Менеджеру</button>
 </div>
 </div>
 </div>
-
-<h2 style="margin:26px 0 16px">Наши услуги</h2>
+<h2 style="margin:26px 0 16px" data-i="servicesTitle">Наши услуги</h2>
 <div id="services" class="grid"></div>
-<div id="emptyServices" class="card" style="text-align:center;color:#888">Пока нет добавленных услуг.</div>
+<div id="emptyServices" class="card" style="text-align:center;color:#888" data-i="noServices">Пока нет добавленных услуг.</div>
 
 <div class="card" id="orderForm" style="margin-top:20px">
-<h3>Записаться на ремонт</h3>
-<label>Ваше имя</label><input id="cName" placeholder="Как к вам обращаться?">
-<label>Ваш номер *</label><input id="cPhone" placeholder="+995 555 00 00 00" type="tel">
-<label>Адрес</label><input id="cAddress" placeholder="Тбилиси, ул. Руставели 12, кв 45">
-<label>Локация *</label><input id="cLocation" placeholder="Нажмите кнопку ниже или вставьте ссылку">
-<button type="button" class="btn btn-outline" style="margin-top:10px;width:100%" onclick="getLocation()">📍 Отправить моё местоположение</button>
+<h3 data-i="orderTitle">Записаться на ремонт</h3>
+<label data-i="nameLbl">Ваше имя</label><input id="cName" placeholder="Как к вам обращаться?">
+<label data-i="phoneLbl">Ваш номер *</label><input id="cPhone" placeholder="+995 555 00 00 00" type="tel" autocomplete="tel">
+<label data-i="addrLbl">Адрес</label><input id="cAddress" placeholder="Тбилиси, ул. Руставели 12, кв 45">
+<label data-i="locLbl">Локация *</label><input id="cLocation" placeholder="Нажмите кнопку ниже или вставьте ссылку">
+<button type="button" class="btn btn-outline" style="margin-top:10px;width:100%" onclick="getLocation()" data-i="locBtn">📍 Отправить моё местоположение</button>
 <p id="locStatus" style="font-size:13px;color:#0B5ED7;margin-top:8px"></p>
-
-<label>Как с вами связаться?</label>
+<label data-i="contactLbl">Как с вами связаться?</label>
 <div class="contact-row">
-<div class="contact-chip active" id="ch-wa" onclick="setContact('WhatsApp','ch-wa')"><img src="https://cdn.simpleicons.org/whatsapp/25D366"><span>WhatsApp</span></div>
-<div class="contact-chip" id="ch-viber" onclick="setContact('Viber','ch-viber')"><img src="https://cdn.simpleicons.org/viber/7360F6"><span>Viber</span></div>
-<div class="contact-chip" id="ch-tg" onclick="setContact('Telegram','ch-tg')"><img src="https://cdn.simpleicons.org/telegram/26A5E4"><span>Telegram</span></div>
-<div class="contact-chip" id="ch-ig" onclick="setContact('Instagram','ch-ig')"><img src="https://cdn.simpleicons.org/instagram/E4405F"><span>Instagram</span></div>
-<div class="contact-chip" id="ch-ms" onclick="setContact('Messenger','ch-ms')"><img src="https://cdn.simpleicons.org/facebookmessenger/0084FF"><span>Messenger</span></div>
+<div class="contact-chip active" id="ch-wa" onclick="setContact('WhatsApp','ch-wa')"><img src="https://cdn.simpleicons.org/whatsapp/25D366" alt="WhatsApp"><span>WhatsApp</span></div>
+<div class="contact-chip" id="ch-viber" onclick="setContact('Viber','ch-viber')"><img src="https://cdn.simpleicons.org/viber/7360F6" alt="Viber"><span>Viber</span></div>
+<div class="contact-chip" id="ch-tg" onclick="setContact('Telegram','ch-tg')"><img src="https://cdn.simpleicons.org/telegram/26A5E4" alt="Telegram"><span>Telegram</span></div>
+<div class="contact-chip" id="ch-ig" onclick="setContact('Instagram','ch-ig')"><img src="https://cdn.simpleicons.org/instagram/E4405F" alt="Instagram"><span>Instagram</span></div>
+<div class="contact-chip" id="ch-ms" onclick="setContact('Messenger','ch-ms')"><img src="https://cdn.simpleicons.org/messenger/0084FF" alt="Messenger"><span>Messenger</span></div>
 </div>
-<label>Ссылка на ваш профиль <span id="contactLabel">WhatsApp</span></label>
+<label><span data-i="profileLbl">Ссылка на ваш профиль</span> <span id="contactLabel">WhatsApp</span></label>
 <input id="cContactLink" placeholder="Вставьте ссылку на ваш профиль">
-
-<label>Прикрепите фото / видео котла</label>
+<label data-i="mediaLbl">Прикрепите фото / видео котла</label>
 <input type="file" id="cMedia" accept="image/*,video/*">
-<p style="font-size:12px;color:#888;margin-top:6px">Можно снять или добавить из медиатеки</p>
-
+<p style="font-size:12px;color:#888;margin-top:6px" data-i="mediaHint">Можно снять или добавить из медиатеки</p>
 <div class="voice-box">
-<b>🎤 Записать голосовое сообщение о проблеме котла</b>
-<p style="font-size:13px;color:#666;margin:6px 0">Нажмите и расскажите что случилось</p>
-<button type="button" class="btn" id="voiceBtn" onclick="toggleVoice()">🎤 Записать голосовое</button>
+<b data-i="voiceTitle">🎤 Записать голосовое сообщение о проблеме котла</b>
+<p style="font-size:13px;color:#666;margin:6px 0" data-i="voiceHint">Нажмите и расскажите что случилось</p>
+<button type="button" class="btn" id="voiceBtn" onclick="toggleVoice()" data-i="voiceBtn">🎤 Записать голосовое</button>
 <p id="voiceStatus" style="font-size:13px;margin-top:8px;color:#0B5ED7"></p>
 <audio id="voicePlayer" controls style="width:100%;margin-top:8px;display:none"></audio>
 </div>
-
-<label>Или текстом описать проблему</label>
+<label data-i="descLbl">Или текстом описать проблему</label>
 <textarea id="cDesc" placeholder="Что случилось с котлом?"></textarea>
-<button class="btn" style="margin-top:18px;width:100%;height:54px;font-size:16px" onclick="sendOrder()">Отправить заявку</button>
+<button class="btn" style="margin-top:18px;width:100%;height:54px;font-size:16px" onclick="sendOrder()" data-i="sendBtn">Отправить заявку</button>
 <p id="orderOk" style="color:green;margin-top:12px;font-weight:700"></p>
 </div>
 </div>
-
 <div class="footer"><a href="#" onclick="showLogin();return false;" style="color:#888;text-decoration:none">Вход для сотрудников</a></div>
 
-<div id="view-login" class="container hidden"><div class="card" style="max-width:480px;margin:40px auto;text-align:center"><h2>Вход для сотрудников</h2><div style="text-align:left"><label>Email</label><input id="loginEmail" type="email" placeholder="example@gmail.com"><label>Пароль Dar Service</label><input id="loginPass" type="password" placeholder="Введите пароль"></div><button class="btn" style="width:100%;margin-top:18px;height:52px" onclick="login()">Войти</button><p id="loginErr" style="color:red;margin-top:10px"></p><button class="btn btn-outline" style="width:100%;margin-top:12px" onclick="showClient()">← Назад к сайту</button></div></div>
+<!-- ВХОД КАК У GOOGLE + 2 ЭТАПА -->
+<div id="view-login" class="container hidden"><div class="card" style="max-width:480px;margin:40px auto;text-align:center">
+<div class="google-logo"><span>G</span><span>o</span><span>o</span><span>g</span><span>l</span><span>e</span></div>
+<h2 style="margin:10px 0 4px">Вход</h2><p style="font-size:14px;color:#555;margin-bottom:10px">Используйте аккаунт Dar Service</p>
+<div id="loginStep1" style="text-align:left">
+<label>Email</label><input id="loginEmail" type="email" placeholder="example@gmail.com" autocomplete="username email">
+<button class="btn" style="width:100%;margin-top:18px;height:52px" onclick="sendCode()">Далее — отправить код</button>
+<p style="font-size:12px;color:#888;margin-top:10px;text-align:center">Код придёт на твою почту. Включи Email OTP в Supabase, иначе код не придёт.</p>
+</div>
+<div id="loginStep2" style="text-align:left;display:none">
+<label>Код из письма (6 цифр)</label><input id="loginCode" type="text" inputmode="numeric" placeholder="123456" autocomplete="one-time-code">
+<label>Пароль Dar Service</label><input id="loginPass" type="password" placeholder="Введите пароль" autocomplete="current-password">
+<button class="btn" style="width:100%;margin-top:18px;height:52px" onclick="verifyCode()">Войти</button>
+<button class="btn btn-outline" style="width:100%;margin-top:10px" onclick="backToStep1()">← Назад</button>
+</div>
+<p id="loginErr" style="color:red;margin-top:10px"></p>
+<button class="btn btn-outline" style="width:100%;margin-top:12px" onclick="showClient()">← Назад к сайту</button>
+</div></div>
+
 <div id="view-master" class="container hidden"><div class="flex"><h2 id="masterTitle">Мои заказы — Мастер</h2><button class="btn btn-outline" onclick="logout()">Выйти</button></div><div id="masterOrders" style="margin-top:16px"></div></div>
 <div id="view-manager" class="container hidden"><div class="flex"><h2 id="managerTitle">Кабинет менеджера</h2><button class="btn btn-outline" onclick="logout()">Выйти</button></div><div id="managerOrders" style="margin-top:16px"></div></div>
 <div id="view-admin" class="container hidden"><div class="flex"><h2>Панель — Даниель (Админ + Мастер)</h2><button class="btn btn-outline" onclick="logout()">Выйти</button></div><div style="display:flex;gap:10px;margin:16px 0;flex-wrap:wrap"><button class="tab active" id="tab-admin" onclick="showAdminTab('admin')">👑 Админ-панель</button><button class="tab" id="tab-master" onclick="showAdminTab('master')">🔧 Мои заказы как мастера</button></div><div id="admin-tab-admin"><div class="card"><h3>➕ Добавить услугу</h3><input id="newServiceTitle" placeholder="Название услуги"><input id="newServiceDesc" placeholder="Описание услуги"><input id="newServicePrice" placeholder="Цена"><button class="btn" style="margin-top:12px" onclick="addService()">Добавить услугу</button></div><div class="card"><h3>👥 Сотрудники</h3><div id="usersList"></div><h4 style="margin-top:16px">Добавить сотрудника</h4><input id="newUserEmail" placeholder="Email"><input id="newUserName" placeholder="Имя"><select id="newUserRole"><option value="master">Мастер</option><option value="manager">Менеджер</option></select><button class="btn" style="margin-top:12px" onclick="addUser()">Добавить</button></div><div id="adminOrders"></div></div><div id="admin-tab-master" class="hidden"><div id="adminMasterOrders"></div></div></div>
@@ -126,54 +140,31 @@ const SUPABASE_URL="https://zmhqmsshiutvwyxrbmtx.supabase.co";
 const SUPABASE_KEY="sb_publishable_gSijs3yemyAsllfjIG7jNQ_hyzhZSJN";
 const supabaseClient=supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 const ADMIN_PASS="Dar1234";
-let services=[],orders=[],users=[],currentUser=null,contactMethod='WhatsApp',mediaRecorder=null,audioChunks=[],hasVoice=false,hasMedia=false;
+let services=[],orders=[],users=[],currentUser=null,contactMethod='WhatsApp',mediaRecorder=null,audioChunks=[],hasVoice=false,hasMedia=false,pendingEmail='';
+const I18N={
+ru:{headerText:"Честное обслуживание и ремонт котлов с гарантией.",langTitle:"Язык сайта / Language / ენა",close:"❌ Закрыть",heroTitle:"Обслуживание и ремонт газовых котлов",bookBtn:"Записаться",callBtn:"📞 Позвонить Менеджеру",servicesTitle:"Наши услуги",noServices:"Пока нет добавленных услуг.",orderTitle:"Записаться на ремонт",nameLbl:"Ваше имя",phoneLbl:"Ваш номер *",addrLbl:"Адрес",locLbl:"Локация *",locBtn:"📍 Отправить моё местоположение",contactLbl:"Как с вами связаться?",profileLbl:"Ссылка на ваш профиль",mediaLbl:"Прикрепите фото / видео котла",mediaHint:"Можно снять или добавить из медиатеки",voiceTitle:"🎤 Записать голосовое сообщение о проблеме котла",voiceHint:"Нажмите и расскажите что случилось",voiceBtn:"🎤 Записать голосовое",descLbl:"Или текстом описать проблему",sendBtn:"Отправить заявку"},
+en:{headerText:"Honest boiler service and repair with warranty.",langTitle:"Site language",close:"❌ Close",heroTitle:"Gas boiler service and repair",bookBtn:"Book",callBtn:"📞 Call Manager",servicesTitle:"Our services",noServices:"No services yet.",orderTitle:"Book a repair",nameLbl:"Your name",phoneLbl:"Your number *",addrLbl:"Address",locLbl:"Location *",locBtn:"📍 Send my location",contactLbl:"How to contact you?",profileLbl:"Link to your profile",mediaLbl:"Attach photo / video of boiler",mediaHint:"You can take or add from library",voiceTitle:"🎤 Record a voice message about boiler problem",voiceHint:"Tap and tell what happened",voiceBtn:"🎤 Record voice",descLbl:"Or describe problem in text",sendBtn:"Send request"},
+ka:{headerText:"პატიოსანი ქვაბის მომსახურება და შეკეთება გარანტიით.",langTitle:"საიტის ენა",close:"❌ დახურვა",heroTitle:"გაზის ქვაბების მომსახურება და შეკეთება",bookBtn:"ჩაწერა",callBtn:"📞 დაურეკე მენეჯერს",servicesTitle:"ჩვენი სერვისები",noServices:"ჯერ არ არის დამატებული სერვისები.",orderTitle:"შეკეთებაზე ჩაწერა",nameLbl:"თქვენი სახელი",phoneLbl:"თქვენი ნომერი *",addrLbl:"მისამართი",locLbl:"ლოკაცია *",locBtn:"📍 ჩემი მდებარეობის გაგზავნა",contactLbl:"როგორ დაგიკავშირდეთ?",profileLbl:"ბმული თქვენს პროფილზე",mediaLbl:"მიამაგრეთ ქვაბის ფოტო / ვიდეო",mediaHint:"შეგიძლიათ გადაიღოთ ან დაამატოთ მედიათეკიდან",voiceTitle:"🎤 ჩაწერეთ ხმოვანი შეტყობინება ქვაბის პრობლემაზე",voiceHint:"დააჭირეთ და მოყევით რა მოხდა",voiceBtn:"🎤 ხმოვანის ჩაწერა",descLbl:"ან აღწერეთ პრობლემა ტექსტით",sendBtn:"განაცხადის გაგზავნა"}
+};
+function setLang(l){localStorage.setItem('dar_lang',l);['ru','en','ka'].forEach(x=>document.getElementById('lang-'+x).classList.toggle('active',x===l));document.querySelectorAll('[data-i]').forEach(el=>{let k=el.getAttribute('data-i');if(I18N[l][k]) el.innerText=I18N[l][k]});toggleGear()}
+let savedLang=localStorage.getItem('dar_lang')||'ru';if(savedLang!=='ru'){document.querySelectorAll('[data-i]').forEach(el=>{let k=el.getAttribute('data-i');if(I18N[savedLang][k]) el.innerText=I18N[savedLang][k]});document.getElementById('lang-'+savedLang).classList.add('active');document.getElementById('lang-ru').classList.remove('active')}
 document.getElementById('cMedia').addEventListener('change',function(){hasMedia=this.files.length>0});
 function toggleGear(){document.getElementById('gearMenu').classList.toggle('hidden')}
 function setContact(v,id){contactMethod=v;document.getElementById('contactLabel').innerText=v;document.querySelectorAll('.contact-chip').forEach(e=>e.classList.remove('active'));document.getElementById(id).classList.add('active')}
-function getLocation(){
-document.getElementById('locStatus').innerText='Запрашиваю разрешение на местоположение...';
-if(!navigator.geolocation){document.getElementById('locStatus').innerText='Твой телефон не поддерживает геолокацию. Вставь ссылку вручную.';return}
-navigator.geolocation.getCurrentPosition(function(pos){
-let lat=pos.coords.latitude;let lng=pos.coords.longitude;
-let link='https://www.google.com/maps?q='+lat+','+lng;
-document.getElementById('cLocation').value=link;
-document.getElementById('locStatus').innerText='✅ Местоположение получено';
-},function(err){
-if(err.code===1) document.getElementById('locStatus').innerText='❌ Ты нажал "Не разрешать". Нажми ещё раз и выбери "Разрешить" — или вставь ссылку вручную.';
-else document.getElementById('locStatus').innerText='❌ Не получилось определить. Вставь ссылку вручную.';
-},{enableHighAccuracy:true,timeout:10000});
-}
-async function toggleVoice(){
-if(mediaRecorder&&mediaRecorder.state==='recording'){mediaRecorder.stop();document.getElementById('voiceBtn').innerText='🎤 Записать заново';document.getElementById('voiceStatus').innerText='✅ Голосовое записано — можно послушать ниже';return}
-document.getElementById('voiceStatus').innerText='Запрашиваю доступ к микрофону... Разреши вверху экрана.';
-try{
-if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){document.getElementById('voiceStatus').innerText='❌ Этот браузер не поддерживает запись. Открой сайт в Safari / Chrome.';return}
-let stream=await navigator.mediaDevices.getUserMedia({audio:true});
-let mime='';if(window.MediaRecorder&&MediaRecorder.isTypeSupported('audio/mp4')) mime='audio/mp4';else if(MediaRecorder.isTypeSupported('audio/webm')) mime='audio/webm';
-mediaRecorder=mime?new MediaRecorder(stream,{mimeType:mime}):new MediaRecorder(stream);audioChunks=[];
-mediaRecorder.ondataavailable=e=>{if(e.data.size>0) audioChunks.push(e.data)};
-mediaRecorder.onstop=()=>{let blob=new Blob(audioChunks,{type:mime||'audio/mp4'});let url=URL.createObjectURL(blob);let p=document.getElementById('voicePlayer');p.src=url;p.style.display='block';hasVoice=true;stream.getTracks().forEach(t=>t.stop())};
-mediaRecorder.start();document.getElementById('voiceBtn').innerText='⏹️ Стоп';document.getElementById('voiceStatus').innerText='🔴 Идёт запись... говори';
-}catch(e){document.getElementById('voiceStatus').innerText='❌ Ты нажал "Не разрешать" для микрофона. Нажми ещё раз и выбери "Разрешить". В Safari: aA -> Настройки веб-сайта -> Микрофон -> Разрешить.'}
-}
+function getLocation(){document.getElementById('locStatus').innerText='Запрашиваю разрешение...';if(!navigator.geolocation){document.getElementById('locStatus').innerText='Не поддерживается. Вставь ссылку вручную.';return}navigator.geolocation.getCurrentPosition(function(pos){let link='https://www.google.com/maps?q='+pos.coords.latitude+','+pos.coords.longitude;document.getElementById('cLocation').value=link;document.getElementById('locStatus').innerText='✅ Местоположение получено'},function(err){document.getElementById('locStatus').innerText=err.code===1?'❌ Ты нажал "Не разрешать". Нажми ещё раз и выбери "Разрешить".':'❌ Не получилось. Вставь ссылку вручную.'},{enableHighAccuracy:true,timeout:10000})}
+async function toggleVoice(){if(mediaRecorder&&mediaRecorder.state==='recording'){mediaRecorder.stop();document.getElementById('voiceBtn').innerText='🎤 Записать заново';document.getElementById('voiceStatus').innerText='✅ Голосовое записано';return}document.getElementById('voiceStatus').innerText='Запрашиваю доступ к микрофону...';try{let stream=await navigator.mediaDevices.getUserMedia({audio:true});let mime='';if(MediaRecorder.isTypeSupported('audio/mp4')) mime='audio/mp4';else if(MediaRecorder.isTypeSupported('audio/webm')) mime='audio/webm';mediaRecorder=mime?new MediaRecorder(stream,{mimeType:mime}):new MediaRecorder(stream);audioChunks=[];mediaRecorder.ondataavailable=e=>{if(e.data.size>0) audioChunks.push(e.data)};mediaRecorder.onstop=()=>{let blob=new Blob(audioChunks,{type:mime||'audio/mp4'});let url=URL.createObjectURL(blob);let p=document.getElementById('voicePlayer');p.src=url;p.style.display='block';hasVoice=true;stream.getTracks().forEach(t=>t.stop())};mediaRecorder.start();document.getElementById('voiceBtn').innerText='⏹️ Стоп';document.getElementById('voiceStatus').innerText='🔴 Идёт запись...'}catch(e){document.getElementById('voiceStatus').innerText='❌ Ты нажал "Не разрешать" для микрофона. Нажми ещё раз и выбери "Разрешить".'}}
 async function loadAll(){let s=await supabaseClient.from('services').select('*').order('id',{ascending:true});services=s.data||[];let o=await supabaseClient.from('orders').select('*').order('id',{ascending:false});orders=o.data||[];let u=await supabaseClient.from('staff').select('*').order('id',{ascending:true});users=u.data||[];renderServices()}
 loadAll();
 function renderServices(){document.getElementById('emptyServices').style.display=services.length===0?'block':'none';document.getElementById('services').innerHTML=services.map(s=>`<div class="card"><h3>${s.title}</h3><p style="color:#666;margin:8px 0">${s.description||''}</p><b style="color:#0B5ED7">${s.price||''}</b></div>`).join('')}
 async function addService(){const t=document.getElementById('newServiceTitle').value.trim();const d=document.getElementById('newServiceDesc').value.trim();const p=document.getElementById('newServicePrice').value.trim();if(!t){alert('Напиши название');return}await supabaseClient.from('services').insert([{title:t,description:d,price:p}]);document.getElementById('newServiceTitle').value='';document.getElementById('newServiceDesc').value='';document.getElementById('newServicePrice').value='';await loadAll()}
-async function sendOrder(){
-const name=document.getElementById('cName').value.trim();const phone=document.getElementById('cPhone').value.trim();const address=document.getElementById('cAddress').value.trim();const loc=document.getElementById('cLocation').value.trim();const link=document.getElementById('cContactLink').value.trim();const desc=document.getElementById('cDesc').value.trim();
-if(!phone||!loc){alert('Заполни номер и локацию — без них заявку не принимаем');return}
-let full=`Связь: ${contactMethod} | Ссылка: ${link||'-'} | Фото/видео: ${hasMedia?'Да':'Нет'} | Голосовое: ${hasVoice?'Да':'Нет'} | Описание: ${desc||'-'}`;
-let {error}=await supabaseClient.from('orders').insert([{name:name||'-',phone,address:address||'-',location:loc,description:full,status:'Новая'}]);
-if(error){alert('Ошибка: '+error.message);return}
-document.getElementById('orderOk').innerText="Спасибо что выбрали нас. Наш менеджер рассмотрит вашу заявку в ближайшее время";
-['cName','cPhone','cAddress','cLocation','cContactLink','cDesc'].forEach(id=>document.getElementById(id).value='');document.getElementById('cMedia').value='';hasVoice=false;hasMedia=false;document.getElementById('voicePlayer').style.display='none';document.getElementById('voiceStatus').innerText='';await loadAll();
-}
+async function sendOrder(){const name=document.getElementById('cName').value.trim();const phone=document.getElementById('cPhone').value.trim();const address=document.getElementById('cAddress').value.trim();const loc=document.getElementById('cLocation').value.trim();const link=document.getElementById('cContactLink').value.trim();const desc=document.getElementById('cDesc').value.trim();if(!phone||!loc){alert('Заполни номер и локацию — без них заявку не принимаем');return}let full=`Связь: ${contactMethod} | Ссылка: ${link||'-'} | Фото/видео: ${hasMedia?'Да':'Нет'} | Голосовое: ${hasVoice?'Да':'Нет'} | Описание: ${desc||'-'}`;let {error}=await supabaseClient.from('orders').insert([{name:name||'-',phone,address:address||'-',location:loc,description:full,status:'Новая'}]);if(error){alert('Ошибка: '+error.message);return}document.getElementById('orderOk').innerText="Спасибо что выбрали нас. Наш менеджер рассмотрит вашу заявку в ближайшее время";['cName','cPhone','cAddress','cLocation','cContactLink','cDesc'].forEach(id=>document.getElementById(id).value='');document.getElementById('cMedia').value='';hasVoice=false;hasMedia=false;document.getElementById('voicePlayer').style.display='none';document.getElementById('voiceStatus').innerText='';await loadAll()}
 function showClient(){hideAll();document.getElementById('view-client').classList.remove('hidden');document.querySelector('.footer').style.display='block';document.querySelector('.header').style.display='flex'}
-function showLogin(){hideAll();document.getElementById('view-login').classList.remove('hidden')}
+function showLogin(){hideAll();document.getElementById('view-login').classList.remove('hidden');document.getElementById('loginStep1').style.display='block';document.getElementById('loginStep2').style.display='none'}
 function hideAll(){['view-client','view-login','view-master','view-manager','view-admin'].forEach(id=>document.getElementById(id).classList.add('hidden'));document.querySelector('.header').style.display='none';document.querySelector('.footer').style.display='none'}
 function logout(){currentUser=null;showClient()}
-async function login(){const email=document.getElementById('loginEmail').value.trim().toLowerCase();const pass=document.getElementById('loginPass').value.trim();document.getElementById('loginErr').innerText='';if(!email||!pass){document.getElementById('loginErr').innerText='Введите email и пароль';return}await loadAll();const found=users.find(x=>x.email.toLowerCase()===email);if(!found){document.getElementById('loginErr').innerText='Нет доступа.';return}if(pass!==ADMIN_PASS){document.getElementById('loginErr').innerText='Неверный пароль.';return}currentUser=found;hideAll();if(found.role==='admin'){document.getElementById('view-admin').classList.remove('hidden');renderAdmin();showAdminTab('admin')}if(found.role==='manager'){document.getElementById('view-manager').classList.remove('hidden');document.getElementById('managerTitle').innerText='Кабинет менеджера — '+found.name;renderManager()}if(found.role==='master'){document.getElementById('view-master').classList.remove('hidden');renderMaster(found.name)}}
+function backToStep1(){document.getElementById('loginStep1').style.display='block';document.getElementById('loginStep2').style.display='none'}
+async function sendCode(){const email=document.getElementById('loginEmail').value.trim().toLowerCase();document.getElementById('loginErr').innerText='';if(!email){document.getElementById('loginErr').innerText='Введи email';return}pendingEmail=email;document.getElementById('loginErr').innerText='Отправляю код...';let {error}=await supabaseClient.auth.signInWithOtp({email,options:{shouldCreateUser:false}});if(error){document.getElementById('loginErr').innerText='Не получилось отправить код: '+error.message+' — Проверь что в Supabase включён Email OTP и этот email есть в Authentication → Users.';return}document.getElementById('loginErr').innerText='';document.getElementById('loginStep1').style.display='none';document.getElementById('loginStep2').style.display='block'}
+async function verifyCode(){const code=document.getElementById('loginCode').value.trim();const pass=document.getElementById('loginPass').value.trim();document.getElementById('loginErr').innerText='';if(!code||!pass){document.getElementById('loginErr').innerText='Введи код и пароль';return}if(pass!==ADMIN_PASS){document.getElementById('loginErr').innerText='Неверный пароль.';return}let {error}=await supabaseClient.auth.verifyOtp({email:pendingEmail,token:code,type:'email'});if(error){document.getElementById('loginErr').innerText='Неверный код. Проверь письмо и введи заново.';return}await loadAll();const found=users.find(x=>x.email.toLowerCase()===pendingEmail);if(!found){document.getElementById('loginErr').innerText='Этот email есть в Auth, но его нет в таблице staff. Добавь его в staff в Supabase.';return}currentUser=found;hideAll();if(found.role==='admin'){document.getElementById('view-admin').classList.remove('hidden');renderAdmin();showAdminTab('admin')}if(found.role==='manager'){document.getElementById('view-manager').classList.remove('hidden');document.getElementById('managerTitle').innerText='Кабинет менеджера — '+found.name;renderManager()}if(found.role==='master'){document.getElementById('view-master').classList.remove('hidden');renderMaster(found.name)}}
 function showAdminTab(tab){document.getElementById('admin-tab-admin').classList.toggle('hidden',tab!=='admin');document.getElementById('admin-tab-master').classList.toggle('hidden',tab!=='master');document.getElementById('tab-admin').classList.toggle('active',tab==='admin');document.getElementById('tab-master').classList.toggle('active',tab==='master');if(tab==='master')renderMaster('Даниель',true)}
 async function addUser(){const email=document.getElementById('newUserEmail').value.trim().toLowerCase();const name=document.getElementById('newUserName').value.trim();const role=document.getElementById('newUserRole').value;if(!email||!name){alert('Заполни email и имя');return}await supabaseClient.from('staff').insert([{email,name,role}]);document.getElementById('newUserEmail').value='';document.getElementById('newUserName').value='';await loadAll();renderAdmin()}
 async function deleteUser(email){if(email==='dartini.m.sounds@gmail.com'){alert('Нельзя удалить главного админа');return}if(!confirm('Удалить '+email+'?'))return;await supabaseClient.from('staff').delete().eq('email',email);await loadAll();renderAdmin()}
