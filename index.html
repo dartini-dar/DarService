@@ -16,11 +16,13 @@ h1,h2,h3{font-family:'Unbounded',sans-serif}
 .btn{background:#0B5ED7;color:#fff;border:none;padding:12px 18px;border-radius:12px;font-weight:800;cursor:pointer}
 .btn-outline{background:#fff;color:#0B5ED7;border:2px solid #0B5ED7}
 .btn-danger{background:#DC3545;color:#fff;border:none;padding:8px 14px;border-radius:8px;cursor:pointer;font-weight:700}
+.gear-btn{background:#F2F7FF;border:1px solid #D6E4FF;width:42px;height:42px;border-radius:12px;font-size:20px;cursor:pointer}
+.gear-menu{position:absolute;top:60px;right:12px;background:#fff;border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.15);padding:8px;z-index:50;width:220px}
+.gear-menu a,.gear-menu button{display:block;width:100%;text-align:left;padding:12px;border:none;background:#fff;cursor:pointer;font-weight:700;border-radius:10px;font-size:14px}
+.gear-menu a:hover,.gear-menu button:hover{background:#F2F7FF}
 .container{max-width:1100px;margin:0 auto;padding:24px}
 .card{background:#fff;border-radius:16px;padding:22px;box-shadow:0 6px 24px rgba(11,94,215,.08);margin-bottom:16px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
-.badge{font-size:12px;padding:5px 11px;border-radius:20px;font-weight:700}
-.badge-new{background:#EAF2FF;color:#0B5ED7}.badge-ok{background:#E6F7EE;color:#0A7A42}
 input,select,textarea{width:100%;padding:13px;border:1.5px solid #D6E4FF;border-radius:12px;margin-top:8px;outline:none;font-size:15px}
 .hidden{display:none}
 .flex{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
@@ -35,31 +37,33 @@ label{font-size:13px;font-weight:700;margin-top:14px;display:block}
 .tab{padding:10px 16px;border-radius:20px;border:2px solid #D6E4FF;background:#fff;cursor:pointer;font-weight:700;color:#0B5ED7}
 .tab.active{background:#0B5ED7;color:#fff}
 .contact-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
-.contact-chip{flex:1;min-width:100px;text-align:center;padding:12px 6px;border-radius:12px;border:2px solid #D6E4FF;background:#fff;cursor:pointer;font-weight:700;font-size:13px}
+.contact-chip{flex:1;min-width:100px;text-align:center;padding:12px 6px;border-radius:12px;border:2px solid #D6E4FF;background:#fff;cursor:pointer;font-weight:700;font-size:13px;display:flex;flex-direction:column;align-items:center;gap:6px}
+.contact-chip img{width:28px;height:28px}
 .contact-chip.active{background:#0B5ED7;color:#fff;border-color:#0B5ED7}
 .voice-box{background:#F2F7FF;border:2px dashed #0B5ED7;border-radius:12px;padding:14px;text-align:center;margin-top:10px}
 .footer{padding:20px;text-align:center;color:#888;font-size:12px}
-.footer a{color:#888;text-decoration:none}
 </style>
 </head>
 <body>
 
-<!-- ВЕРХНЯЯ ПАНЕЛЬ: ТОЛЬКО ДЛЯ КЛИЕНТОВ -->
+<!-- ВЕРХ: ЛОГОТИП + ТЕКСТ + ШЕСТЕРЕНКА -->
 <div class="header">
 <img class="logo-img" src="logo.jpg" alt="DAR SERVICE" onerror="this.style.display='none'">
 <div class="header-text">Честное обслуживание и ремонт котлов с гарантией.</div>
-<button class="btn" onclick="document.getElementById('orderForm').scrollIntoView({behavior:'smooth'})">Заявка</button>
+<button class="gear-btn" onclick="toggleGear()">⚙️</button>
+<div id="gearMenu" class="gear-menu hidden">
+<button onclick="document.getElementById('orderForm').scrollIntoView({behavior:'smooth'});toggleGear()">📝 Заявка</button>
+<button onclick="showLogin();toggleGear()">👤 Вход для сотрудников</button>
+<button onclick="toggleGear()">❌ Закрыть</button>
+</div>
 </div>
 
-<!-- КЛИЕНТ -->
 <div id="view-client" class="container">
-<!-- 1. ФОТО КОТЛА + ТЕКСТ -->
 <div class="hero">
 <img class="hero-bg" src="https://images.unsplash.com/photo-1530124566582-a618bc2615dc?w=1200&q=80">
 <div class="hero-overlay"></div>
 <div class="hero-content">
-<h1>Обслуживание и ремонт газовых котлов, а также ремонт плат от бытовой техники</h1>
-<!-- 2. ДВЕ КНОПКИ -->
+<h1>Обслуживание и ремонт газовых котлов</h1>
 <div class="hero-btns">
 <button class="btn" style="background:#fff;color:#0B5ED7" onclick="document.getElementById('orderForm').scrollIntoView({behavior:'smooth'})">Записаться</button>
 <button class="btn" style="background:transparent;color:#fff;border:2px solid rgba(255,255,255,.8)">📞 Позвонить Менеджеру</button>
@@ -67,36 +71,32 @@ label{font-size:13px;font-weight:700;margin-top:14px;display:block}
 </div>
 </div>
 
-<!-- 3. НАШИ УСЛУГИ -->
 <h2 style="margin:26px 0 16px">Наши услуги</h2>
 <div id="services" class="grid"></div>
 <div id="emptyServices" class="card" style="text-align:center;color:#888">Пока нет добавленных услуг.</div>
 
-<!-- 4. ЗАПИСАТЬСЯ НА РЕМОНТ -->
 <div class="card" id="orderForm" style="margin-top:20px">
 <h3>Записаться на ремонт</h3>
-<label>Ваше имя</label>
-<input id="cName" placeholder="Как к вам обращаться?">
-<label>Ваш номер *</label>
-<input id="cPhone" placeholder="+995 555 00 00 00" type="tel">
-<label>Адрес</label>
-<input id="cAddress" placeholder="Тбилиси, ул. Руставели 12, кв 45">
-<label>Локация *</label>
-<input id="cLocation" placeholder="Вставьте ссылку на локацию (Google Maps / 2GIS)">
+<label>Ваше имя</label><input id="cName" placeholder="Как к вам обращаться?">
+<label>Ваш номер *</label><input id="cPhone" placeholder="+995 555 00 00 00" type="tel">
+<label>Адрес</label><input id="cAddress" placeholder="Тбилиси, ул. Руставели 12, кв 45">
+<label>Локация *</label><input id="cLocation" placeholder="Нажмите кнопку ниже или вставьте ссылку">
+<button type="button" class="btn btn-outline" style="margin-top:10px;width:100%" onclick="getLocation()">📍 Отправить моё местоположение</button>
+<p id="locStatus" style="font-size:13px;color:#0B5ED7;margin-top:8px"></p>
 
 <label>Как с вами связаться?</label>
 <div class="contact-row">
-<div class="contact-chip active" id="ch-wa" onclick="setContact('WhatsApp','ch-wa')">💚<br>WhatsApp</div>
-<div class="contact-chip" id="ch-viber" onclick="setContact('Viber','ch-viber')">💜<br>Viber</div>
-<div class="contact-chip" id="ch-tg" onclick="setContact('Telegram','ch-tg')">✈️<br>Telegram</div>
-<div class="contact-chip" id="ch-ig" onclick="setContact('Instagram','ch-ig')">📸<br>Instagram</div>
-<div class="contact-chip" id="ch-ms" onclick="setContact('Messenger','ch-ms')">💬<br>Messenger</div>
+<div class="contact-chip active" id="ch-wa" onclick="setContact('WhatsApp','ch-wa')"><img src="https://cdn.simpleicons.org/whatsapp/25D366"><span>WhatsApp</span></div>
+<div class="contact-chip" id="ch-viber" onclick="setContact('Viber','ch-viber')"><img src="https://cdn.simpleicons.org/viber/7360F6"><span>Viber</span></div>
+<div class="contact-chip" id="ch-tg" onclick="setContact('Telegram','ch-tg')"><img src="https://cdn.simpleicons.org/telegram/26A5E4"><span>Telegram</span></div>
+<div class="contact-chip" id="ch-ig" onclick="setContact('Instagram','ch-ig')"><img src="https://cdn.simpleicons.org/instagram/E4405F"><span>Instagram</span></div>
+<div class="contact-chip" id="ch-ms" onclick="setContact('Messenger','ch-ms')"><img src="https://cdn.simpleicons.org/facebookmessenger/0084FF"><span>Messenger</span></div>
 </div>
 <label>Ссылка на ваш профиль <span id="contactLabel">WhatsApp</span></label>
 <input id="cContactLink" placeholder="Вставьте ссылку на ваш профиль">
 
 <label>Прикрепите фото / видео котла</label>
-<input type="file" id="cMedia" accept="image/*,video/*" capture="environment">
+<input type="file" id="cMedia" accept="image/*,video/*">
 <p style="font-size:12px;color:#888;margin-top:6px">Можно снять или добавить из медиатеки</p>
 
 <div class="voice-box">
@@ -109,18 +109,14 @@ label{font-size:13px;font-weight:700;margin-top:14px;display:block}
 
 <label>Или текстом описать проблему</label>
 <textarea id="cDesc" placeholder="Что случилось с котлом?"></textarea>
-
 <button class="btn" style="margin-top:18px;width:100%;height:54px;font-size:16px" onclick="sendOrder()">Отправить заявку</button>
 <p id="orderOk" style="color:green;margin-top:12px;font-weight:700"></p>
 </div>
 </div>
 
-<div class="footer"><a href="#" onclick="showLogin();return false;">Вход для сотрудников</a></div>
+<div class="footer"><a href="#" onclick="showLogin();return false;" style="color:#888;text-decoration:none">Вход для сотрудников</a></div>
 
-<!-- ВХОД СОТРУДНИКОВ - ОТДЕЛЬНОЕ МЕНЮ -->
 <div id="view-login" class="container hidden"><div class="card" style="max-width:480px;margin:40px auto;text-align:center"><h2>Вход для сотрудников</h2><div style="text-align:left"><label>Email</label><input id="loginEmail" type="email" placeholder="example@gmail.com"><label>Пароль Dar Service</label><input id="loginPass" type="password" placeholder="Введите пароль"></div><button class="btn" style="width:100%;margin-top:18px;height:52px" onclick="login()">Войти</button><p id="loginErr" style="color:red;margin-top:10px"></p><button class="btn btn-outline" style="width:100%;margin-top:12px" onclick="showClient()">← Назад к сайту</button></div></div>
-
-<!-- КАБИНЕТЫ СОТРУДНИКОВ - ДРУГОЙ ВИД САЙТА -->
 <div id="view-master" class="container hidden"><div class="flex"><h2 id="masterTitle">Мои заказы — Мастер</h2><button class="btn btn-outline" onclick="logout()">Выйти</button></div><div id="masterOrders" style="margin-top:16px"></div></div>
 <div id="view-manager" class="container hidden"><div class="flex"><h2 id="managerTitle">Кабинет менеджера</h2><button class="btn btn-outline" onclick="logout()">Выйти</button></div><div id="managerOrders" style="margin-top:16px"></div></div>
 <div id="view-admin" class="container hidden"><div class="flex"><h2>Панель — Даниель (Админ + Мастер)</h2><button class="btn btn-outline" onclick="logout()">Выйти</button></div><div style="display:flex;gap:10px;margin:16px 0;flex-wrap:wrap"><button class="tab active" id="tab-admin" onclick="showAdminTab('admin')">👑 Админ-панель</button><button class="tab" id="tab-master" onclick="showAdminTab('master')">🔧 Мои заказы как мастера</button></div><div id="admin-tab-admin"><div class="card"><h3>➕ Добавить услугу</h3><input id="newServiceTitle" placeholder="Название услуги"><input id="newServiceDesc" placeholder="Описание услуги"><input id="newServicePrice" placeholder="Цена"><button class="btn" style="margin-top:12px" onclick="addService()">Добавить услугу</button></div><div class="card"><h3>👥 Сотрудники</h3><div id="usersList"></div><h4 style="margin-top:16px">Добавить сотрудника</h4><input id="newUserEmail" placeholder="Email"><input id="newUserName" placeholder="Имя"><select id="newUserRole"><option value="master">Мастер</option><option value="manager">Менеджер</option></select><button class="btn" style="margin-top:12px" onclick="addUser()">Добавить</button></div><div id="adminOrders"></div></div><div id="admin-tab-master" class="hidden"><div id="adminMasterOrders"></div></div></div>
@@ -132,10 +128,33 @@ const supabaseClient=supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 const ADMIN_PASS="Dar1234";
 let services=[],orders=[],users=[],currentUser=null,contactMethod='WhatsApp',mediaRecorder=null,audioChunks=[],hasVoice=false,hasMedia=false;
 document.getElementById('cMedia').addEventListener('change',function(){hasMedia=this.files.length>0});
+function toggleGear(){document.getElementById('gearMenu').classList.toggle('hidden')}
 function setContact(v,id){contactMethod=v;document.getElementById('contactLabel').innerText=v;document.querySelectorAll('.contact-chip').forEach(e=>e.classList.remove('active'));document.getElementById(id).classList.add('active')}
+function getLocation(){
+document.getElementById('locStatus').innerText='Запрашиваю разрешение на местоположение...';
+if(!navigator.geolocation){document.getElementById('locStatus').innerText='Твой телефон не поддерживает геолокацию. Вставь ссылку вручную.';return}
+navigator.geolocation.getCurrentPosition(function(pos){
+let lat=pos.coords.latitude;let lng=pos.coords.longitude;
+let link='https://www.google.com/maps?q='+lat+','+lng;
+document.getElementById('cLocation').value=link;
+document.getElementById('locStatus').innerText='✅ Местоположение получено';
+},function(err){
+if(err.code===1) document.getElementById('locStatus').innerText='❌ Ты нажал "Не разрешать". Нажми ещё раз и выбери "Разрешить" — или вставь ссылку вручную.';
+else document.getElementById('locStatus').innerText='❌ Не получилось определить. Вставь ссылку вручную.';
+},{enableHighAccuracy:true,timeout:10000});
+}
 async function toggleVoice(){
-if(mediaRecorder&&mediaRecorder.state==='recording'){mediaRecorder.stop();document.getElementById('voiceBtn').innerText='🎤 Записать заново';document.getElementById('voiceStatus').innerText='✅ Голосовое записано';return}
-try{let stream=await navigator.mediaDevices.getUserMedia({audio:true});mediaRecorder=new MediaRecorder(stream);audioChunks=[];mediaRecorder.ondataavailable=e=>audioChunks.push(e.data);mediaRecorder.onstop=()=>{let blob=new Blob(audioChunks,{type:'audio/webm'});let url=URL.createObjectURL(blob);let p=document.getElementById('voicePlayer');p.src=url;p.style.display='block';hasVoice=true};mediaRecorder.start();document.getElementById('voiceBtn').innerText='⏹️ Стоп';document.getElementById('voiceStatus').innerText='🔴 Идёт запись...';}catch(e){alert('Разреши доступ к микрофону')}
+if(mediaRecorder&&mediaRecorder.state==='recording'){mediaRecorder.stop();document.getElementById('voiceBtn').innerText='🎤 Записать заново';document.getElementById('voiceStatus').innerText='✅ Голосовое записано — можно послушать ниже';return}
+document.getElementById('voiceStatus').innerText='Запрашиваю доступ к микрофону... Разреши вверху экрана.';
+try{
+if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){document.getElementById('voiceStatus').innerText='❌ Этот браузер не поддерживает запись. Открой сайт в Safari / Chrome.';return}
+let stream=await navigator.mediaDevices.getUserMedia({audio:true});
+let mime='';if(window.MediaRecorder&&MediaRecorder.isTypeSupported('audio/mp4')) mime='audio/mp4';else if(MediaRecorder.isTypeSupported('audio/webm')) mime='audio/webm';
+mediaRecorder=mime?new MediaRecorder(stream,{mimeType:mime}):new MediaRecorder(stream);audioChunks=[];
+mediaRecorder.ondataavailable=e=>{if(e.data.size>0) audioChunks.push(e.data)};
+mediaRecorder.onstop=()=>{let blob=new Blob(audioChunks,{type:mime||'audio/mp4'});let url=URL.createObjectURL(blob);let p=document.getElementById('voicePlayer');p.src=url;p.style.display='block';hasVoice=true;stream.getTracks().forEach(t=>t.stop())};
+mediaRecorder.start();document.getElementById('voiceBtn').innerText='⏹️ Стоп';document.getElementById('voiceStatus').innerText='🔴 Идёт запись... говори';
+}catch(e){document.getElementById('voiceStatus').innerText='❌ Ты нажал "Не разрешать" для микрофона. Нажми ещё раз и выбери "Разрешить". В Safari: aA -> Настройки веб-сайта -> Микрофон -> Разрешить.'}
 }
 async function loadAll(){let s=await supabaseClient.from('services').select('*').order('id',{ascending:true});services=s.data||[];let o=await supabaseClient.from('orders').select('*').order('id',{ascending:false});orders=o.data||[];let u=await supabaseClient.from('staff').select('*').order('id',{ascending:true});users=u.data||[];renderServices()}
 loadAll();
